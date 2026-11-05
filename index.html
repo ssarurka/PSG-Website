@@ -1,62 +1,210 @@
+<!-- REMINDER: For accessibility, all the pictures should have descriptive alt text -->
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Purdue Student Government | By students, for students</title><meta name="description" content="Purdue Student Government is the primary representative organization of the undergraduate student body. Your voice. Your student government.">
-<meta property="og:title" content="Purdue Student Government | By students, for students"><meta property="og:description" content="Purdue Student Government is the primary representative organization of the undergraduate student body. Your voice. Your student government."><meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/6372275c-51dc-456b-8023-89463fa89a3a/PSG+Logo.png?format=500w">
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+<!-- Scales the website by display size -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<!-- Title shown in the browser tab and in Google results -->
+<!-- Do we really need this? -->
+<!-- I think we just need the logo and "Purdue Student Government" -->
+<title>Purdue Student Government | By students, for students</title>
+
+<!-- Google blurb -->
+<meta name="description" content="Purdue Student Government is the primary representative organization of the undergraduate student body. Your voice. Your student government.">
+
+<!-- Open Graph: controls how the link looks when shared (iMessage, Slack, Facebook, etc.) -->
+<!-- change the blurb ad the image link  -->
+<meta property="og:title" content="Purdue Student Government | By students, for students">
+<meta property="og:description" content="Purdue Student Government is the primary representative organization of the undergraduate student body. Your voice. Your student government.">
+<meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/6372275c-51dc-456b-8023-89463fa89a3a/PSG+Logo.png?format=500w">
+
+<!-- Small icon shown in the browser tab -->
+<!-- change the image link -->
 <link rel="icon" href="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/6372275c-51dc-456b-8023-89463fa89a3a/PSG+Logo.png?format=500w">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Fonts -->
+<!-- Fake Links -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&display=swap" rel="stylesheet">
+
+<!-- Site Design -->
 <link rel="stylesheet" href="styles.css">
-</head><body>
-<a class="skip" href="#main">Skip to content</a><header><div class="bar">
-<a class="logo" href="index.html" aria-label="Purdue Student Government home"><img src="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/6372275c-51dc-456b-8023-89463fa89a3a/PSG+Logo.png?format=500w" alt="Purdue Student Government"></a>
+
+</head>
+
+<body>
+
+<!-- ================================================================
+     SKIP LINK (accessibility feature)
+
+     WHAT IT DOES
+     A hidden link that appears only when someone presses the Tab key.
+     It lets keyboard and screen-reader users jump straight past the
+     logo and navigation menu to the main page content, so they don't
+     have to tab through every menu link on every page.
+
+     HOW IT WORKS
+     - class="skip"     -> the .skip rules in styles.css hide it off-screen,
+                           then show it as a gold button when it gets focus.
+     - href="#main"     -> points to the element with id="main" further down
+                           the page (the <main id="main"> tag).
+     - The link text    -> "Skip to content" is what the person sees/hears.
+
+     HOW TO USE / TEST IT
+     1. Open the page and press Tab once. A gold "Skip to content" button
+        should appear in the top-left corner.
+     2. Press Enter. The page jumps down to the main content.
+     3. Regular mouse visitors never see it.
+     ================================================================ -->
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================================================================
+     HEADER: Navigation Bar
+     ================================================================ -->
+<header>
+
+  <div class="bar">
+
+<!-- Logo: clicking it returns to the home page -->
+<!-- change the image link -->
+<a class="logo" href="index.html" aria-label="Purdue Student Government home">
+<img src="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/6372275c-51dc-456b-8023-89463fa89a3a/PSG+Logo.png?format=500w" alt="Purdue Student Government">
+</a>
+
+<!-- Mobile-only "Menu" button (script.js opens/closes the nav below) -->
 <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+
+<!-- aria-current marks the page the visitor is on (highlighted in gold) -->
 <nav id="nav" aria-label="Main"><ul>
 <li><a href="index.html" aria-current="page">Home</a></li>
-<li class="dd"><button type="button" aria-haspopup="true">Our Organization</button><ul>
+
+<!-- Dropdown menu: opens on hover (desktop) or tap (mobile) -->
+<li class="dd">
+<button type="button" aria-haspopup="true">Our Organization</button><ul>
 <li><a href="executive.html">Executive &middot; Presidents &amp; Cabinet</a></li>
 <li><a href="board.html">Board of Directors</a></li>
 <li><a href="senate.html">Senate</a></li>
 <li><a href="court.html">Supreme Court</a></li></ul></li>
 <li><a href="resources.html">Resources</a></li>
-<li><a class="btn gold sm nav-cta" href="https://forms.office.com/Pages/ResponsePage.aspx?id=Ob0wQVN8nEGx5YdY1tY_IUtuJT9eGOtPvUuR2AKqNdZURTdQOU5TT1U5Q0UxVEdRQk5XRko2MVpOQSQlQCN0PWcu">Share a concern</a></li>
-</ul></nav></div></header><main id="main">
-<section class="hero"><div class="wrap">
-<span class="kicker">Purdue Student Government &middot; 2026&ndash;27</span>
-<h1 style="max-width:13ch">Your <span class="swap" id="swap">Voice</span>. Your student government.</h1>
-<p class="lede">We&rsquo;re undergraduates just like you, working to make Purdue better for every Boilermaker.</p>
-<div class="cta-row"><a class="btn gold" href="https://forms.office.com/Pages/ResponsePage.aspx?id=Ob0wQVN8nEGx5YdY1tY_IUtuJT9eGOtPvUuR2AKqNdZURTdQOU5TT1U5Q0UxVEdRQk5XRko2MVpOQSQlQCN0PWcu">Share a concern</a><a class="btn ghost" href="#who">See how we work</a></div>
-</div><svg class="fountain" viewBox="0 0 80 80" aria-hidden="true" fill="#CFB991"><path d="M4 76C22 70 30 52 32 6h10c-2 44-12 64-38 70zM46 6h8v50c0 8 8 14 22 20H46zM58 20h5v42h-5z"/></svg></section>
 
+
+<!-- opens the concern form -->
+<!-- check the link -->
+<li><a class="btn gold sm nav-cta" href="https://forms.office.com/Pages/ResponsePage.aspx?id=Ob0wQVN8nEGx5YdY1tY_IUtuJT9eGOtPvUuR2AKqNdZURTdQOU5TT1U5Q0UxVEdRQk5XRko2MVpOQSQlQCN0PWcu">Share a concern</a>
+</li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+
+<!-- ============================================================
+         1. HERO: first thing visitors see (full-screen photo + headline)
+         ============================================================ -->
+<section class="hero">
+<div class="wrap">
+<!-- Small label above the headline -->
+<!-- I think we can delete the years -->
+<span class="kicker">Purdue Student Government &middot; 2026&ndash;27</span>
+
+<!-- Headline. The word inside #swap is rotated by script.js
+             (Voice, Needs, Campus, Experience, Future) -->
+<!-- The word "Your" for Your student government should not move around -->
+<h1 style="max-width:13ch">Your <span class="swap" id="swap">Voice</span>. Your student government.</h1>
+
+
+<p class="lede">We&rsquo;re undergraduates just like you, working to make Purdue better for every Boilermaker.</p>
+
+<!-- Two buttons  -->
+<!-- Check the link -->
+<div class="cta-row">
+<a class="btn gold" href="https://forms.office.com/Pages/ResponsePage.aspx?id=Ob0wQVN8nEGx5YdY1tY_IUtuJT9eGOtPvUuR2AKqNdZURTdQOU5TT1U5Q0UxVEdRQk5XRko2MVpOQSQlQCN0PWcu">Share a concern</a>
+<a class="btn ghost" href="#who">See how we work</a></div>
+</div>
+
+<!-- Fountain Logo -->
+<!-- I think in the meeting we said to delete this? -->
+<svg class="fountain" viewBox="0 0 80 80" aria-hidden="true" fill="#CFB991"><path d="M4 76C22 70 30 52 32 6h10c-2 44-12 64-38 70zM46 6h8v50c0 8 8 14 22 20H46zM58 20h5v42h-5z"/></svg></section>
+
+
+<!-- ============================================================
+         2. TICKER: tilted gold strip with scrolling words
+         The words are listed twice so the loop looks seamless.
+         ============================================================ -->
+<!-- We need it to fix it so that it would be parallel to the page -->
 <div class="marq-wrap"><div class="marquee" aria-hidden="true"><div>
 <span>Connection</span><span>Support</span><span>Transparency</span><span>By students, for students</span><span>Boiler Up</span>
 <span>Connection</span><span>Support</span><span>Transparency</span><span>By students, for students</span><span>Boiler Up</span>
 </div></div></div>
 
-<section id="who"><div class="wrap">
+
+<!-- ============================================================
+         3. THREE BRANCHES: cards linking to each branch's page
+         id="who" is the target of the hero's "See how we work" button.
+         "reveal" = fades in when scrolled into view (see script.js)
+         ============================================================ -->
+<section id="who">
+<div class="wrap">
 <span class="eyebrow reveal">How PSG works</span>
 <h2 class="big reveal">Three branches. <em>One</em> goal: you.</h2>
 <p class="intro reveal">Purdue Student Government is the primary representative organization of the undergraduate student body. Here&rsquo;s who does what.</p>
 <div class="branches">
-<a class="card reveal" href="executive.html"><span class="num">01</span><h3>Executive</h3><p>Your Student Body President and Vice Presidents lead our cabinet, communications and support teams.</p><span class="go">Meet the Executive &rarr;</span></a>
-<a class="card reveal" href="senate.html"><span class="num">02</span><h3>Legislative</h3><p>The Senate and Board of Directors debate, vote and pass legislation on behalf of students.</p><span class="go">Explore the Senate &rarr;</span></a>
-<a class="card reveal" href="court.html"><span class="num">03</span><h3>Judicial</h3><p>The Supreme Court keeps PSG accountable and fair, so student government works the way it should.</p><span class="go">Visit the Court &rarr;</span></a>
+
+<!-- Executive -->
+<a class="card reveal" href="executive.html">
+<span class="num">01</span>
+<h3>Executive</h3>
+<p>Your Student Body President and Vice Presidents lead our cabinet, communications and support teams.</p>
+<span class="go">Meet the Executive &rarr;</span>
+</a>
+
+<!-- Legislative -->
+<a class="card reveal" href="senate.html">
+<span class="num">02</span>
+<h3>Legislative</h3>
+<p>The Senate and Board of Directors debate, vote and pass legislation on behalf of students.</p>
+<span class="go">Explore the Senate &rarr;</span>
+</a>
+<!-- Judicial -->
+<a class="card reveal" href="court.html">
+<span class="num">03</span>
+<h3>Judicial</h3>
+<p>The Supreme Court keeps PSG accountable and fair, so student government works the way it should.</p>
+<span class="go">Visit the Court &rarr;</span>
+</a>
 </div></div></section>
 
+<!-- Something on your mind? -->
+<!-- Check the link -->
 <section class="voice"><div class="wrap">
 <h2 class="reveal">Something on <em>your</em> mind?</h2>
 <p class="reveal">Dining, housing, parking, classes, campus life. If it affects your time at Purdue, we want to hear it. Tell us and we&rsquo;ll take it from there.</p>
 <a class="btn gold reveal" href="https://forms.office.com/Pages/ResponsePage.aspx?id=Ob0wQVN8nEGx5YdY1tY_IUtuJT9eGOtPvUuR2AKqNdZURTdQOU5TT1U5Q0UxVEdRQk5XRko2MVpOQSQlQCN0PWcu">Have a concern? Let us know &rarr;</a>
 </div></section>
 
+
+<!-- About Us -->
+<!-- Are we keeping this or making it into new tab? -->
+<!-- check the image -->
 <section class="split">
-<div class="pic reveal"><img src="img/students-flag.jpg" alt="Two PSG students smiling at a campus event" loading="lazy"></div>
-<div class="txt reveal"><span class="eyebrow">About us</span>
+<div class="pic reveal">
+<img src="img/students-flag.jpg" alt="Two PSG students smiling at a campus event" loading="lazy">
+</div>
+<div class="txt reveal">
+<span class="eyebrow">About us</span>
 <h2><em>Your</em> student government, serving <em>your</em> needs.</h2>
 <p>Our mission is to act as a liaison between Purdue administration, governmental authorities and the student body, so student voices shape decisions that affect campus life.</p>
 <ul class="checks"><li>Professional, considerate and open in everything we do</li><li>Driven by the concerns of students today and Purdue&rsquo;s future</li><li>Defending the rights, interests and voices of the student body</li></ul>
 <div><a class="btn dark" href="executive.html">Meet your leaders</a></div></div></section>
 
+<!-- Who we are & What we do -->
+<!-- change the image -->
+<!-- Change the link -->
 <section class="split flip dark">
 <div class="pic reveal"><img src="img/minigolf.jpg" alt="Students playing giant mini golf and inflatables on a campus lawn" loading="lazy"></div>
 <div class="txt reveal"><span class="eyebrow">Who we are &amp; what we do</span>
@@ -64,7 +212,13 @@
 <p>From advocating in meetings to bringing students together at events across campus, PSG exists to enhance the student experience. Want in? Anyone can get involved.</p>
 <div class="cta-row"><a class="btn gold" href="https://purduesg.org/join-psg">Join PSG</a><a class="btn ghost" href="resources.html">Student resources</a></div></div></section>
 
-<section><div class="wrap">
+
+<!-- Meet your leaders -->
+<!-- This feels bit redundant  -->
+<!-- check the image -->
+<!-- If we are putting the years I think it need to change for the academic year not set a year -->
+<section>
+<div class="wrap">
 <span class="eyebrow reveal">Your 2026&ndash;27 leaders</span>
 <h2 class="big reveal">Meet your President and Vice Presidents.</h2>
 <div class="people">
@@ -73,6 +227,8 @@
 <article class="person reveal"><img src="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/d3e71dd8-816f-4ad9-bb2c-364cf471abe7/headshotPSG_Lily+Anna+Starmer.jpg?format=750w" alt="Lily Anna Starmer" loading="lazy"><div><h3>Lily Anna Starmer</h3><span class="role">Vice President</span><p>Mechanical Engineering<br>Class of 2029</p></div></article>
 </div></div></section>
 
+
+<!-- What we Stand for -->
 <section class="pillars"><div class="wrap">
 <span class="eyebrow reveal">What we stand for</span>
 <h2 class="big reveal">Student government should feel <em>like you</em>.</h2>
@@ -82,10 +238,16 @@
 <div class="pillar reveal"><h3>Transparency</h3><p>Open meetings, public votes and a budget anyone can read.</p></div>
 </div></div></section>
 
+<!-- SAFB -->
+<!-- I think we said that we are removing this -->
 <section class="report"><div class="wrap"><div class="box">
 <div><span class="eyebrow">Follow the money</span><h2>See how PSG funds student organizations.</h2></div>
 <a class="btn dark" href="https://purduesg.org/s/SFAB-Final-Report-2026-2027-1.pdf">2026&ndash;2027 Student Activity Fee Report</a>
 </div></div></section>
+
+<!-- Footer -->
+<!-- Check the Social Media Link -->
+<!-- Check the links that are connected to old website -->
 </main><footer><div class="wrap"><div class="foot">
 <div><img src="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/c635f049-7acd-42c1-a1ad-bc31e8901e1c/PSGTextLogo_White%2BGold_on_Black.jpg?format=750w" alt="Purdue Student Government"></div>
 <div><h4>Explore</h4><ul><li><a href="executive.html">Executive</a></li><li><a href="board.html">Board of Directors</a></li><li><a href="senate.html">Senate</a></li><li><a href="court.html">Supreme Court</a></li><li><a href="resources.html">Resources</a></li></ul></div>
