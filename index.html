@@ -9,28 +9,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 <!-- Title shown in the browser tab and in Google results -->
-<!-- Do we really need this? -->
-<!-- I think we just need the logo and "Purdue Student Government" -->
-<title>Purdue Student Government | By students, for students</title>
+<title>Purdue Student Government</title>
+
+<!-- Small icon shown in the browser tab (appears just before the title) -->
+<link rel="icon" type="image/png" href="img/circle-logo.png">
+<link rel="apple-touch-icon" href="img/circle-logo.png">
 
 <!-- Google blurb -->
+<!-- Needs Edit -->
 <meta name="description" content="Purdue Student Government is the primary representative organization of the undergraduate student body. Your voice. Your student government.">
 
 <!-- Open Graph: controls how the link looks when shared (iMessage, Slack, Facebook, etc.) -->
 <!-- change the blurb ad the image link  -->
+<!-- Needs Edit -->
 <meta property="og:title" content="Purdue Student Government | By students, for students">
 <meta property="og:description" content="Purdue Student Government is the primary representative organization of the undergraduate student body. Your voice. Your student government.">
 <meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/6372275c-51dc-456b-8023-89463fa89a3a/PSG+Logo.png?format=500w">
 
 <!-- Small icon shown in the browser tab -->
-<!-- change the image link -->
-<link rel="icon" href="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/6372275c-51dc-456b-8023-89463fa89a3a/PSG+Logo.png?format=500w">
+<link rel="icon" type="image/png" href="img/circle-logo.png">
+<link rel="apple-touch-icon" href="img/circle-logo.png">
 
 <!-- Fonts -->
-<!-- Fake Links -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600;1,8..60,700&display=swap" rel="stylesheet">
 
 <!-- Site Design -->
 <link rel="stylesheet" href="styles.css">
@@ -71,9 +74,8 @@
   <div class="bar">
 
 <!-- Logo: clicking it returns to the home page -->
-<!-- change the image link -->
-<a class="logo" href="index.html" aria-label="Purdue Student Government home">
-<img src="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/6372275c-51dc-456b-8023-89463fa89a3a/PSG+Logo.png?format=500w" alt="Purdue Student Government">
+<a class="logo" href="index.html" aria-label="Purdue Student Government Home">
+<img src="img/circle logo (2).png" alt="Purdue Student Government" width="48" height="48">
 </a>
 
 <!-- Mobile-only "Menu" button (script.js opens/closes the nav below) -->
@@ -84,6 +86,8 @@
 <li><a href="index.html" aria-current="page">Home</a></li>
 
 <!-- Dropdown menu: opens on hover (desktop) or tap (mobile) -->
+<!-- Needs Edit -->
+<!-- Making a new canva style expandable menu -->
 <li class="dd">
 <button type="button" aria-haspopup="true">Our Organization</button><ul>
 <li><a href="executive.html">Executive &middot; Presidents &amp; Cabinet</a></li>
@@ -109,14 +113,15 @@
 <section class="hero">
 <div class="wrap">
 <!-- Small label above the headline -->
-<!-- I think we can delete the years -->
-<span class="kicker">Purdue Student Government &middot; 2026&ndash;27</span>
+<span class="kicker">Purdue Student Government </span>
 
 <!-- Headline. The word inside #swap is rotated by script.js
              (Voice, Needs, Campus, Experience, Future) -->
 <!-- The word "Your" for Your student government should not move around -->
-<h1 style="max-width:13ch">Your <span class="swap" id="swap">Voice</span>. Your student government.</h1>
-
+<h1>
+  <span class="line1">Your <span class="swap" id="swap">Voice</span>.</span>
+  <span class="line2">Your student government.</span>
+</h1>
 
 <p class="lede">We&rsquo;re undergraduates just like you, working to make Purdue better for every Boilermaker.</p>
 
