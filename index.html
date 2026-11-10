@@ -110,6 +110,8 @@
 <!-- ============================================================
          1. HERO: first thing visitors see (full-screen photo + headline)
          ============================================================ -->
+
+
 <section class="hero">
 <div class="wrap">
 <!-- Small label above the headline -->
@@ -120,7 +122,7 @@
 <!-- The word "Your" for Your student government should not move around -->
 <h1>
   <span class="line1">Your <span class="swap" id="swap">Voice</span>.</span>
-  <span class="line2">Your student government.</span>
+  <span class="line2">Your Student Government.</span>
 </h1>
 
 <p class="lede">We&rsquo;re undergraduates just like you, working to make Purdue better for every Boilermaker.</p>
@@ -128,110 +130,67 @@
 <!-- Two buttons  -->
 <!-- Check the link -->
 <div class="cta-row">
-<a class="btn gold" href="https://forms.office.com/Pages/ResponsePage.aspx?id=Ob0wQVN8nEGx5YdY1tY_IUtuJT9eGOtPvUuR2AKqNdZURTdQOU5TT1U5Q0UxVEdRQk5XRko2MVpOQSQlQCN0PWcu">Share a concern</a>
 <a class="btn ghost" href="#who">See how we work</a></div>
 </div>
 
-<!-- Fountain Logo -->
-<!-- I think in the meeting we said to delete this? -->
-<svg class="fountain" viewBox="0 0 80 80" aria-hidden="true" fill="#CFB991"><path d="M4 76C22 70 30 52 32 6h10c-2 44-12 64-38 70zM46 6h8v50c0 8 8 14 22 20H46zM58 20h5v42h-5z"/></svg></section>
 
+</section>
 
-<!-- ============================================================
-         2. TICKER: tilted gold strip with scrolling words
-         The words are listed twice so the loop looks seamless.
-         ============================================================ -->
-<!-- We need it to fix it so that it would be parallel to the page -->
-<div class="marq-wrap"><div class="marquee" aria-hidden="true"><div>
-<span>Connection</span><span>Support</span><span>Transparency</span><span>By students, for students</span><span>Boiler Up</span>
-<span>Connection</span><span>Support</span><span>Transparency</span><span>By students, for students</span><span>Boiler Up</span>
-</div></div></div>
 
 
 <!-- ============================================================
-         3. THREE BRANCHES: cards linking to each branch's page
+         2. THREE BRANCHES: cards linking to each branch's page
          id="who" is the target of the hero's "See how we work" button.
          "reveal" = fades in when scrolled into view (see script.js)
          ============================================================ -->
 <section id="who">
-<div class="wrap">
-<span class="eyebrow reveal">How PSG works</span>
-<h2 class="big reveal">Three branches. <em>One</em> goal: you.</h2>
-<p class="intro reveal">Purdue Student Government is the primary representative organization of the undergraduate student body. Here&rsquo;s who does what.</p>
-<div class="branches">
+  <div class="wrap">
+    <span class="eyebrow reveal">How PSG is Organized</span>
+    <h2 class="big reveal">Three branches.<br><em>One</em> goal: you.</h2>
+    <p class="intro reveal">Purdue Student Government is an organization of, by, and for all Purdue undergraduate students. Modeled after the United States federal government, PSG is organized into three branches.</p>
 
-<!-- Executive -->
-<a class="card reveal" href="executive.html">
-<span class="num">01</span>
-<h3>Executive</h3>
-<p>Your Student Body President and Vice Presidents lead our cabinet, communications and support teams.</p>
-<span class="go">Meet the Executive &rarr;</span>
-</a>
+    <div class="branches">
 
-<!-- Legislative -->
-<a class="card reveal" href="senate.html">
-<span class="num">02</span>
-<h3>Legislative</h3>
-<p>The Senate and Board of Directors debate, vote and pass legislation on behalf of students.</p>
-<span class="go">Explore the Senate &rarr;</span>
-</a>
-<!-- Judicial -->
-<a class="card reveal" href="court.html">
-<span class="num">03</span>
-<h3>Judicial</h3>
-<p>The Supreme Court keeps PSG accountable and fair, so student government works the way it should.</p>
-<span class="go">Visit the Court &rarr;</span>
-</a>
-</div></div></section>
+      <!-- Executive -->
+      <a class="card reveal" href="executive.html">
+        <span class="num">01</span>
+        <h3>Executive Branch</h3>
+        <p>The Student Body President, Vice Presidents and Cabinet manage PSG&rsquo;s daily operations, budget and communications. The Board of Directors runs the committees that organize programs and events for students.</p>
+        <span class="go">Meet the Cabinet &rarr;</span>
+      </a>
 
-<!-- Something on your mind? -->
-<!-- Check the link -->
-<section class="voice"><div class="wrap">
-<h2 class="reveal">Something on <em>your</em> mind?</h2>
-<p class="reveal">Dining, housing, parking, classes, campus life. If it affects your time at Purdue, we want to hear it. Tell us and we&rsquo;ll take it from there.</p>
-<a class="btn gold reveal" href="https://forms.office.com/Pages/ResponsePage.aspx?id=Ob0wQVN8nEGx5YdY1tY_IUtuJT9eGOtPvUuR2AKqNdZURTdQOU5TT1U5Q0UxVEdRQk5XRko2MVpOQSQlQCN0PWcu">Have a concern? Let us know &rarr;</a>
-</div></section>
+      <!-- Legislative -->
+      <a class="card reveal" href="senate.html">
+        <span class="num">02</span>
+        <h3>Legislative Branch</h3>
+        <p>The Student Senate represents student interests through legislation and discussion. Senators are elected from every college and from the Indianapolis campus.</p>
+        <span class="go">View the Student Senate &rarr;</span>
+      </a>
 
+      <!-- Judicial -->
+      <a class="card reveal" href="court.html">
+        <span class="num">03</span>
+        <h3>Judicial Branch</h3>
+        <p>The Supreme Court interprets the PSG Constitution, Bylaws and Standing Rules, settles election disputes, and serves as the final appeal body for parking violations.</p>
+        <span class="go">About the Supreme Court &rarr;</span>
+      </a>
+
+    </div>
+  </div>
+</section>
 
 <!-- About Us -->
 <!-- Are we keeping this or making it into new tab? -->
 <!-- check the image -->
 <section class="split">
 <div class="pic reveal">
-<img src="img/students-flag.jpg" alt="Two PSG students smiling at a campus event" loading="lazy">
+<img src="img/purdue_AboutUs.jpg" alt="Group of Students holding the Burrito with Boilermaker Poster." loading="lazy">
 </div>
 <div class="txt reveal">
 <span class="eyebrow">About us</span>
 <h2><em>Your</em> student government, serving <em>your</em> needs.</h2>
-<p>Our mission is to act as a liaison between Purdue administration, governmental authorities and the student body, so student voices shape decisions that affect campus life.</p>
-<ul class="checks"><li>Professional, considerate and open in everything we do</li><li>Driven by the concerns of students today and Purdue&rsquo;s future</li><li>Defending the rights, interests and voices of the student body</li></ul>
+<p>Purdue Student Government serves as a liaison between Purdue University administration, government officials, and the student body. PSG advocates for students&rsquo; needs and works to enhance the Purdue experience through policy change, campus-wide initiatives, and the promotion of student resources.</p>
 <div><a class="btn dark" href="executive.html">Meet your leaders</a></div></div></section>
-
-<!-- Who we are & What we do -->
-<!-- change the image -->
-<!-- Change the link -->
-<section class="split flip dark">
-<div class="pic reveal"><img src="img/minigolf.jpg" alt="Students playing giant mini golf and inflatables on a campus lawn" loading="lazy"></div>
-<div class="txt reveal"><span class="eyebrow">Who we are &amp; what we do</span>
-<h2>Fun on campus is part of <em>the job</em>.</h2>
-<p>From advocating in meetings to bringing students together at events across campus, PSG exists to enhance the student experience. Want in? Anyone can get involved.</p>
-<div class="cta-row"><a class="btn gold" href="https://purduesg.org/join-psg">Join PSG</a><a class="btn ghost" href="resources.html">Student resources</a></div></div></section>
-
-
-<!-- Meet your leaders -->
-<!-- This feels bit redundant  -->
-<!-- check the image -->
-<!-- If we are putting the years I think it need to change for the academic year not set a year -->
-<section>
-<div class="wrap">
-<span class="eyebrow reveal">Your 2026&ndash;27 leaders</span>
-<h2 class="big reveal">Meet your President and Vice Presidents.</h2>
-<div class="people">
-<article class="person reveal"><img src="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/defde6f2-94e2-4502-b1b4-7c954f63858e/DSC07008_Kelby+Renee+Roberts.jpeg?format=750w" alt="Kelby Roberts" loading="lazy"><div><h3>Kelby Roberts</h3><span class="role">President</span><p>Agricultural Economics<br>Class of 2027</p></div></article>
-<article class="person reveal"><img src="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/29d810bb-02a5-492e-ae87-0c27d94bb2b5/DSC06847_Matthew+Steven+Schil.jpeg?format=750w" alt="Matthew Schilt" loading="lazy"><div><h3>Matthew Schilt</h3><span class="role">Vice President</span><p>Biomedical Health Sciences<br>Class of 2029</p></div></article>
-<article class="person reveal"><img src="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/d3e71dd8-816f-4ad9-bb2c-364cf471abe7/headshotPSG_Lily+Anna+Starmer.jpg?format=750w" alt="Lily Anna Starmer" loading="lazy"><div><h3>Lily Anna Starmer</h3><span class="role">Vice President</span><p>Mechanical Engineering<br>Class of 2029</p></div></article>
-</div></div></section>
-
 
 <!-- What we Stand for -->
 <section class="pillars"><div class="wrap">
@@ -243,20 +202,39 @@
 <div class="pillar reveal"><h3>Transparency</h3><p>Open meetings, public votes and a budget anyone can read.</p></div>
 </div></div></section>
 
-<!-- SAFB -->
-<!-- I think we said that we are removing this -->
-<section class="report"><div class="wrap"><div class="box">
-<div><span class="eyebrow">Follow the money</span><h2>See how PSG funds student organizations.</h2></div>
-<a class="btn dark" href="https://purduesg.org/s/SFAB-Final-Report-2026-2027-1.pdf">2026&ndash;2027 Student Activity Fee Report</a>
+
+<!-- Who we are & What we do -->
+<!-- change the image -->
+<!-- Change the link -->
+<section class="split flip dark">
+<div class="pic reveal"><img src="img/purdue_arch.png" alt="Students walking under the Purdue arch." loading="lazy"></div>
+<div class="txt reveal"><span class="eyebrow">Who we are &amp; what we do</span>
+<h2>Fun on campus is part of <em>the job</em>.</h2>
+<p>From advocating in meetings to bringing students together at events across campus, PSG exists to enhance the student experience. Want in? Anyone can get involved.</p>
+<div class="cta-row"><a class="btn gold" href="https://purduesg.org/join-psg">Join PSG</a><a class="btn ghost" href="resources.html">Student resources</a></div></div></section>
+
+
+<!-- Meet your leaders -->
+<!-- This feels bit redundant  -->
+<!-- check the image -->
+<section>
+<div class="wrap">
+<span class="eyebrow reveal">Your 2026&ndash;27 leaders</span>
+<h2 class="big reveal">Meet your President and Vice Presidents.</h2>
+<div class="people">
+<article class="person reveal"><img src="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/defde6f2-94e2-4502-b1b4-7c954f63858e/DSC07008_Kelby+Renee+Roberts.jpeg?format=750w" alt="Kelby Roberts" loading="lazy"><div><h3>Kelby Roberts</h3><span class="role">President</span><p>Agricultural Economics<br>Class of 2027</p></div></article>
+<article class="person reveal"><img src="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/29d810bb-02a5-492e-ae87-0c27d94bb2b5/DSC06847_Matthew+Steven+Schil.jpeg?format=750w" alt="Matthew Schilt" loading="lazy"><div><h3>Matthew Schilt</h3><span class="role">Vice President</span><p>Biomedical Health Sciences<br>Class of 2029</p></div></article>
+<article class="person reveal"><img src="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/d3e71dd8-816f-4ad9-bb2c-364cf471abe7/headshotPSG_Lily+Anna+Starmer.jpg?format=750w" alt="Lily Anna Starmer" loading="lazy"><div><h3>Lily Anna Starmer</h3><span class="role">Vice President</span><p>Mechanical Engineering<br>Class of 2029</p></div></article>
 </div></div></section>
+
 
 <!-- Footer -->
 <!-- Check the Social Media Link -->
 <!-- Check the links that are connected to old website -->
 </main><footer><div class="wrap"><div class="foot">
-<div><img src="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/c635f049-7acd-42c1-a1ad-bc31e8901e1c/PSGTextLogo_White%2BGold_on_Black.jpg?format=750w" alt="Purdue Student Government"></div>
+<div><img src="img/purdue_logo.png" alt="Purdue Student Government"></div>
 <div><h4>Explore</h4><ul><li><a href="executive.html">Executive</a></li><li><a href="board.html">Board of Directors</a></li><li><a href="senate.html">Senate</a></li><li><a href="court.html">Supreme Court</a></li><li><a href="resources.html">Resources</a></li></ul></div>
 <div><h4>Find us</h4><p><strong>Krach Leadership Center<br>Room 270</strong></p><p style="margin-top:10px"><a href="https://purduesg.org/contact-us">Email us</a><br><a href="tel:+17654947194">765.494.7194</a></p></div>
 <div><h4>Follow us</h4><div class="social"><a href="https://www.instagram.com/purduestudentgovernment" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.3 6a1.1 1.1 0 1 1-1.1 1.1A1.1 1.1 0 0 1 17.3 6z"/></svg></a><a href="https://www.linkedin.com/company/purduestudentgovernment" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.84-2 3.8-2 4.06 0 4.8 2.6 4.8 6.1V21h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V21h-4z"/></svg></a></div></div>
-</div><div class="copy"><span>&copy; Purdue Student Government. By students, for students.</span><span>Boiler Up!</span></div></div></footer>
+</div><div class="copy"><span>&copy; Purdue Student Government</span><span>Boiler Up!</span></div></div></footer>
 <script src="script.js"></script></body></html>
