@@ -107,7 +107,7 @@ h2.big em{color:var(--old)}
 .person h3{font-size:26px}
 .role{display:inline-block;background:var(--ink);color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin:10px 0 8px}
 .person p{color:#4a463d;font-size:16px;line-height:1.45}
-.person.ph{box-shadow:none;border-style:dashed;background:transparent}
+.person.ph{box-shadow:none;border-style:solid;background:transparent}
 .person.ph .box{aspect-ratio:4/5;display:grid;place-items:center;background:repeating-linear-gradient(45deg,var(--sand),var(--sand) 12px,#f6efe0 12px,#f6efe0 24px);color:var(--old);font-weight:700;border-bottom:2px dashed var(--ink)}
 
 /* pillars on dark */
@@ -128,7 +128,7 @@ h2.big em{color:var(--old)}
 .report h2{font-size:clamp(30px,4vw,50px);max-width:20ch}
 
 /* page hero (inner) */
-.page-hero{color:#fff;padding:96px 0 80px;background:linear-gradient(rgba(14,13,11,.8),rgba(14,13,11,.88)),url("https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/ee0f8531-41a3-4c55-8b91-c4a528018c8a/Engineering-Mall-RJM-8922.jpg") center/cover}
+.page-hero{color:#fff;padding:96px 0 80px center/cover}
 .page-hero h1{font-size:clamp(42px,7vw,92px);max-width:14ch}
 .page-hero h1 em{color:var(--gold)}
 .page-hero p{max-width:52ch;margin-top:22px;font-size:21px;color:#f1e8d3}
@@ -136,7 +136,7 @@ h2.big em{color:var(--old)}
 .pill{text-decoration:none;font-weight:600;padding:11px 24px;border-radius:999px;background:var(--old);color:#fff;border:2px solid var(--old);transition:.18s}
 .pill:hover{background:var(--gold);color:#000;border-color:var(--gold);transform:translateY(-2px)}
 .pill[aria-current]{background:var(--gold);color:#000;border-color:var(--gold)}
-.team-block{padding:90px 0 20px}
+.team-block{padding:25px 0 20px}
 .team-block + .team-block{padding-top:60px}
 .team-block h2{font-size:clamp(32px,4.4vw,54px)}
 .team-block .people{margin-top:36px}
@@ -180,3 +180,62 @@ footer{background:var(--ink);color:#fff;padding:80px 0 34px;border-top:6px solid
 }
 @media (max-width:560px){body{font-size:17px}.foot{grid-template-columns:1fr}.hero{min-height:84vh}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+.committee {
+    display: grid;
+    grid-template-columns: 450px 1fr;
+    align-items: center;
+    gap: 45px;
+    margin: 60px 0;
+    padding: 35px;
+    background: #f7f5ef;
+    border-radius: var(--r);
+}
+
+.committee img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: var(--r);
+}
+
+.committee h2 {
+    margin-bottom: 15px;
+}
+
+.committee p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+.college-heading {
+    margin: 64px 0 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(190, 155, 80, .4);
+}
+
+.college-heading span {
+    display: block;
+    color: var(--gold);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    margin-bottom: 5px;
+}
+
+.college-heading h2 {
+    margin: 0;
+    font-family: 'Fraunces', serif;
+    font-size: 2.5rem;
+}
+
+.people.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 70%;
+    max-width: none;
+}
