@@ -1,8 +1,8 @@
 /* ==========================================================================
    PURDUE STUDENT GOVERNMENT - script.js
    1. Mark the page as JavaScript-enabled
-   2. Mobile menu button
-   3. Dropdown menu (tap to open on mobile)
+   2. Sidebar: collapse / expand, mobile slide-in, groups
+   3. Sidebar: highlight the section being viewed (scroll spy)
    4. Fade-in on scroll
    5. Rotating hero word (Voice, Needs, Campus, ...)
    ========================================================================== */
@@ -13,31 +13,150 @@ document.documentElement.classList.add('js');
 
 (function () {
 
-  /* ------------------------------------------------------------------
-     2. MOBILE MENU BUTTON
-     Toggles the "open" class on the nav and updates aria-expanded
-     so screen readers know whether the menu is open.
+    /* ------------------------------------------------------------------
+     2. SIDEBAR
+     - Arrow button at the top collapses / expands it (desktop). The
+       choice is saved in the browser so it sticks between pages.
+     - "Menu" button in the top bar opens it as a slide-in drawer on
+       phones and tablets. Escape, the dark backdrop, or tapping a link
+       closes it.
+     - Group buttons (Our Organization, Senate, Resources, PSG
+       Resources) open and close their sub menus. Tapping a group icon
+       in the collapsed rail expands the sidebar first.
+     - The groups that contain the current page start open.
      ------------------------------------------------------------------ */
+  var root = document.documentElement;
+  var sidebar = document.getElementById('sidebar');
   var burger = document.getElementById('burger');
-  var nav = document.getElementById('nav');
+  var scrim = document.getElementById('sbScrim');
+  var collapseBtn = document.getElementById('sbCollapse');
+  var desktop = window.matchMedia('(min-width: 981px)');
+  var STORE_KEY = 'psg-sidebar-collapsed';
 
-  if (burger) {
-    burger.addEventListener('click', function () {
-      var isOpen = nav.classList.toggle('open');
-      burger.setAttribute('aria-expanded', isOpen);
+  if (sidebar) {
+
+    function setCollapsed(collapsed, save) {
+      root.classList.toggle('sb-collapsed', collapsed);
+      if (collapseBtn) {
+        collapseBtn.setAttribute('aria-expanded', String(!collapsed));
+        collapseBtn.setAttribute('aria-label', collapsed ? 'Expand menu' : 'Collapse menu');
+      }
+      if (save) {
+        try { localStorage.setItem(STORE_KEY, collapsed ? '1' : '0'); } catch (e) {}
+      }
+    }
+
+    function setOpen(group, open) {
+      group.classList.toggle('open', open);
+      var btn = group.querySelector(':scope > .sb-btn, :scope > .sb-row > .sb-chev');
+      if (btn) btn.setAttribute('aria-expanded', String(open));
+    }
+
+    function setDrawer(open) {
+      root.classList.toggle('sb-open', open);
+      if (burger) burger.setAttribute('aria-expanded', String(open));
+    }
+
+    function openAncestors(el) {
+      var group = el.closest('.sb-group');
+      while (group) {
+        setOpen(group, true);
+        group = group.parentElement.closest('.sb-group');
+      }
+    }
+
+    // Collapse / expand button
+    setCollapsed(root.classList.contains('sb-collapsed'), false);
+    if (collapseBtn) {
+      collapseBtn.addEventListener('click', function () {
+        setCollapsed(!root.classList.contains('sb-collapsed'), true);
+      });
+    }
+
+    // Group open / close
+    sidebar.querySelectorAll('.sb-btn, .sb-chev').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var group = btn.closest('.sb-group');
+        if (desktop.matches && root.classList.contains('sb-collapsed')) {
+          setCollapsed(false, true);
+          setOpen(group, true);
+          return;
+        }
+        setOpen(group, !group.classList.contains('open'));
+      });
     });
+
+    // Mobile drawer
+    if (burger) {
+      burger.addEventListener('click', function () {
+        setDrawer(!root.classList.contains('sb-open'));
+      });
+    }
+    if (scrim) scrim.addEventListener('click', function () { setDrawer(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && root.classList.contains('sb-open')) {
+        setDrawer(false);
+        if (burger) burger.focus();
+      }
+    });
+    sidebar.querySelectorAll('a[href]').forEach(function (a) {
+      a.addEventListener('click', function () { setDrawer(false); });
+    });
+    window.addEventListener('resize', function () {
+      if (desktop.matches) setDrawer(false);
+    });
+
+    // Open the groups that contain the page the visitor is on
+    var currentLink = sidebar.querySelector('[aria-current="page"]');
+    if (currentLink) openAncestors(currentLink);
+
+
+    /* ------------------------------------------------------------------
+       3. SCROLL SPY
+       Links that scroll to a section on the SAME page (for example
+       resources.html#psg-resources) light up while that section is on
+       screen, and their group opens automatically.
+       ------------------------------------------------------------------ */
+    var thisPage = location.pathname.split('/').pop() || 'index.html';
+    var spy = [];
+
+    sidebar.querySelectorAll('a[href*="#"]').forEach(function (link) {
+      var href = link.getAttribute('href');
+      var hashAt = href.indexOf('#');
+      var file = href.slice(0, hashAt);
+      if (file !== '' && file !== thisPage) return;
+      var target = document.getElementById(href.slice(hashAt + 1));
+      if (target) spy.push({ link: link, target: target });
+    });
+
+    if (spy.length) {
+      var ticking = false;
+
+      function updateSpy() {
+        ticking = false;
+        var line = window.innerHeight * 0.35;
+        var best = null;
+        spy.forEach(function (s) {
+          if (s.target.getBoundingClientRect().top <= line) best = s;
+        });
+        spy.forEach(function (s) {
+          s.link.classList.toggle('active', s === best);
+        });
+        if (best) openAncestors(best.link);
+      }
+
+      // keep the list in page order
+      spy.sort(function (a, b) {
+        return a.target.getBoundingClientRect().top - b.target.getBoundingClientRect().top;
+      });
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(updateSpy); }
+      }, { passive: true });
+      window.addEventListener('load', updateSpy);
+      updateSpy();
+    }
   }
-
-
-  /* ------------------------------------------------------------------
-     3. DROPDOWN MENU
-     On desktop it opens on hover (CSS). This handles tap and click.
-     ------------------------------------------------------------------ */
-  document.querySelectorAll('.dd > button').forEach(function (button) {
-    button.addEventListener('click', function () {
-      button.parentElement.classList.toggle('open');
-    });
-  });
 
 
   /* ------------------------------------------------------------------
