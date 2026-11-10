@@ -5,7 +5,7 @@
    TABLE OF CONTENTS
    1. Variables (colors, fonts, sizes)
    2. Base / reset
-   3. Header and navigation
+   3. Sidebar Navigation
    4. Buttons
    5. Hero
    6. Sections and shared text styles
@@ -1284,55 +1284,8 @@ footer {
    16. RESPONSIVE
    ========================================================================== */
 
-/* Tablet and below: collapse nav into a Menu button, stack columns */
+/* Tablet and below: stack columns (the sidebar becomes a slide-in menu, see section 3) */
 @media (max-width: 980px) {
-  .burger {
-    display: block;
-  }
-
-  nav {
-    display: none;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 100%;
-    padding: 10px 24px 28px;
-    background: var(--ink);
-    border-bottom: 3px solid var(--gold);
-  }
-
-  nav.open {
-    display: block;
-  }
-
-  nav > ul {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
-
-  .dd {
-    width: 100%;
-  }
-
-  .dd > button {
-    width: 100%;
-    text-align: left;
-  }
-
-  .dd ul {
-    display: block;
-    position: static;
-    padding: 0 0 8px 16px;
-    background: none;
-    border: 0;
-    box-shadow: none;
-  }
-
-  .nav-cta {
-    margin: 12px 0 0;
-  }
-
   .branches,
   .people,
   .pillar-grid,
