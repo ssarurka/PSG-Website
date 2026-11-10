@@ -781,12 +781,8 @@ h2.big em {
    13. INNER PAGE ELEMENTS (executive, board, senate, court, resources)
    ========================================================================== */
 .page-hero {
-  padding: 96px 0 80px;
+  padding: 225px 0 80px;
   color: #fff;
-  /*background:
-    linear-gradient(rgba(14, 13, 11, .8), rgba(14, 13, 11, .88)),
-    url("https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/ee0f8531-41a3-4c55-8b91-c4a528018c8a/Engineering-Mall-RJM-8922.jpg") center/cover;
-  */
     }
 
 .page-hero h1 {
