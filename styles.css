@@ -125,123 +125,430 @@ em {
 
 
 /* ==========================================================================
-   3. HEADER AND NAVIGATION
+   3. SIDEBAR NAVIGATION (Canva-style, expandable)
+   - Desktop: fixed on the left. The arrow button at the top collapses it to
+     a slim icon rail and back. The choice is remembered (script.js).
+   - Between 981px and 1279px the page always leaves room for the slim rail,
+     and an expanded sidebar floats over the content.
+   - 980px and below: hidden; the "Menu" button in the top bar slides it in.
+   - Groups (Our Organization, Senate, Resources, PSG Resources) expand in place.
    ========================================================================== */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(14, 13, 11, .96);
-  backdrop-filter: blur(8px);
-  color: #fff;
-  border-bottom: 3px solid var(--gold);
+:root {
+  --sb-w: 288px;       /* expanded width */
+  --sb-w-min: 76px;    /* collapsed (icon rail) width */
+  --sb-cur: var(--sb-w);
 }
 
-.bar {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 8px 24px;
+html.sb-collapsed {
+  --sb-cur: var(--sb-w-min);
+}
+
+html {
+  scroll-padding-top: 24px;   /* keeps anchor targets off the very top edge */
+}
+
+/* Page content makes room for the sidebar */
+body {
+  padding-left: var(--sb-cur);
+  transition: padding-left .28s ease;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  width: var(--sb-cur);
+  color: #fff;
+  background: var(--ink);
+  border-right: 3px solid var(--gold);
+  transition: width .28s ease, transform .28s ease, box-shadow .28s ease;
+}
+
+.sidebar :focus-visible {
+  outline-color: var(--gold);
+  outline-offset: -3px;
+}
+
+/* ---- top: logo + collapse button ---- */
+.sb-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 8px;
+  min-height: 78px;
+  padding: 16px 14px 12px 18px;
 }
 
-/* Logo (height controls its size) */
-.logo img {
-  height: 54px;
+.sb-logo {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.sb-logo .wide {
+  width: auto;
+  max-width: 190px;
+  height: 46px;
+}
+
+.sb-logo .mark {
+  display: none;
+  width: 44px;
+  height: 44px;
+}
+
+.sb-collapse {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--gold);
+  background: none;
+  border: 1px solid #3a352b;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.sb-collapse:hover {
+  background: rgba(207, 185, 145, .14);
+}
+
+.sb-collapse .sb-ico {
+  width: 18px;
+  height: 18px;
+  transition: transform .28s ease;
+}
+
+html.sb-collapsed .sb-collapse .sb-ico {
+  transform: rotate(180deg);
+}
+
+/* ---- scrolling menu area ---- */
+.sb-scroll {
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 6px 12px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #3a352b transparent;
+}
+
+.sb-list,
+.sb-sub ul {
+  list-style: none;
+}
+
+.sb-list > li + li {
+  margin-top: 4px;
+}
+
+/* ---- every clickable row ---- */
+.sb-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  color: #fff;
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.sb-link:hover {
+  color: var(--gold);
+  background: rgba(255, 255, 255, .08);
+}
+
+/* Current page, or the section currently on screen (set by script.js) */
+.sb-link[aria-current],
+.sb-link.active {
+  color: var(--gold);
+  background: rgba(207, 185, 145, .16);
+}
+
+.sb-ico {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sb-label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Arrow that points down, flips up when the group is open */
+.sb-caret {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .22s ease;
+}
+
+.sb-group.open > .sb-btn .sb-caret,
+.sb-group.open > .sb-row .sb-caret {
+  transform: rotate(180deg);
+}
+
+/* Small arrow marking links that leave this site */
+.sb-ext {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .6;
+}
+
+/* Link + arrow button side by side (Senate, Resources, PSG Resources) */
+.sb-row {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.sb-row .sb-link {
+  flex: 1;
   width: auto;
 }
 
-/* Menu links */
-nav > ul {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 26px;
-}
-
-nav a,
-.dd > button {
-  position: relative;
-  padding: 8px 0;
-  font-family: inherit;
-  font-weight: 600;
-  font-size: 16px;
+.sb-chev {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
   color: #fff;
-  text-decoration: none;
   background: none;
   border: 0;
+  border-radius: 12px;
   cursor: pointer;
+  transition: background .15s, color .15s;
 }
 
-/* Hover color, and gold for the current page */
-nav a:hover,
-.dd > button:hover,
-nav a[aria-current] {
+.sb-chev:hover {
   color: var(--gold);
+  background: rgba(255, 255, 255, .08);
 }
 
-/* Dropdown ("Our Organization") */
-.dd {
-  position: relative;
+/* ---- expanding sub menus (smooth height animation) ---- */
+.sb-sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows .26s ease, visibility 0s .26s;
 }
 
-/* Little arrow after the dropdown label */
-.dd > button::after {
-  content: "";
-  display: inline-block;
-  margin-left: 7px;
-  border: 5px solid transparent;
-  border-top-color: currentColor;
-  border-bottom: 0;
-  vertical-align: middle;
+.sb-group.open > .sb-sub {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows .26s ease, visibility 0s;
 }
 
-.dd ul {
-  list-style: none;
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: -18px;
-  min-width: 240px;
-  padding: 10px 0;
-  background: var(--ink);
-  border: 1px solid #2b2823;
-  border-top: 3px solid var(--gold);
-  border-radius: 0 0 18px 18px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, .4);
+.sb-sub > ul {
+  min-height: 0;
+  margin: 2px 0 4px 23px;
+  padding-left: 12px;
+  overflow: hidden;
+  border-left: 1px solid #3a352b;
 }
 
-/* Show dropdown on hover, keyboard focus, or tap (.open added by script.js) */
-.dd:hover ul,
-.dd:focus-within ul,
-.dd.open ul {
-  display: block;
-}
-
-.dd ul a {
-  display: block;
-  padding: 9px 20px;
+.sb-sub .sb-link {
+  min-height: 40px;
+  padding: 8px 12px;
   font-weight: 500;
+  font-size: 15.5px;
 }
 
-/* Mobile "Menu" button (only shown on small screens) */
-.burger {
+.sb-sub .sb-sub > ul {
+  margin-left: 12px;
+}
+
+.sb-sub .sb-chev {
+  width: 40px;
+}
+
+/* ---- bottom: Share a concern ---- */
+.sb-foot {
+  padding: 12px;
+  border-top: 1px solid #2f2b24;
+}
+
+.sb-link.sb-cta {
+  color: #000;
+  background: var(--gold);
+}
+
+.sb-link.sb-cta:hover {
+  color: #000;
+  background: #e3d2ae;
+}
+
+/* ---- top bar + dark backdrop (phones and tablets only) ---- */
+.topbar,
+.sb-scrim {
   display: none;
-  padding: 8px 16px;
-  font: 600 15px var(--body);
-  color: var(--gold);
-  background: none;
-  border: 2px solid var(--gold);
-  border-radius: 999px;
-  cursor: pointer;
 }
 
-.nav-cta {
-  margin-left: 8px;
+/* ---- collapsed icon rail (desktop) ---- */
+@media (min-width: 981px) {
+  html.sb-collapsed .sb-head {
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 0 10px;
+  }
+
+  html.sb-collapsed .sb-logo .wide {
+    display: none;
+  }
+
+  html.sb-collapsed .sb-logo .mark {
+    display: block;
+  }
+
+  /* Labels stay readable by screen readers but are hidden visually */
+  html.sb-collapsed .sb-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  html.sb-collapsed .sb-caret,
+  html.sb-collapsed .sb-chev,
+  html.sb-collapsed .sb-sub,
+  html.sb-collapsed .sb-ext {
+    display: none;
+  }
+
+  html.sb-collapsed .sb-link {
+    justify-content: center;
+    padding: 10px 0;
+  }
+
+  html.sb-collapsed .sb-scroll,
+  html.sb-collapsed .sb-foot {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
 }
 
+/* ---- mid-size screens: keep room for the rail only; expanded sidebar floats ---- */
+@media (min-width: 981px) and (max-width: 1279px) {
+  body {
+    padding-left: var(--sb-w-min);
+  }
+
+  html:not(.sb-collapsed) .sidebar {
+    box-shadow: 0 0 60px rgba(0, 0, 0, .35);
+  }
+}
+
+/* ---- tablet and phone: slide-in menu ---- */
+@media (max-width: 980px) {
+  html {
+    scroll-padding-top: 84px;   /* clears the sticky top bar */
+  }
+
+  body {
+    padding-left: 0;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 16px;
+    color: #fff;
+    background: rgba(14, 13, 11, .96);
+    backdrop-filter: blur(8px);
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .topbar-logo img {
+    width: auto;
+    height: 44px;
+  }
+
+  .menu-btn {
+    padding: 8px 16px;
+    font: 600 15px var(--body);
+    color: var(--gold);
+    background: none;
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .sidebar {
+    width: min(86vw, 320px);
+    transform: translateX(-102%);
+    visibility: hidden;
+    transition: transform .28s ease, visibility 0s .28s;
+  }
+
+  html.sb-open .sidebar {
+    transform: none;
+    visibility: visible;
+    box-shadow: 0 0 60px rgba(0, 0, 0, .5);
+    transition: transform .28s ease, visibility 0s;
+  }
+
+  .sb-collapse {
+    display: none;
+  }
+
+  .sb-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 190;
+    display: block;
+    background: rgba(14, 13, 11, .55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .28s ease;
+  }
+
+  html.sb-open .sb-scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
 
 /* ==========================================================================
    4. BUTTONS
