@@ -11,32 +11,89 @@
         <link rel="icon" href="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/6372275c-51dc-456b-8023-89463fa89a3a/PSG+Logo.png?format=500w">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600;1,8..60,700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="styles.css">
+<!-- Applies the saved sidebar state before the page paints (prevents a flash) -->
+<script>try{var s=localStorage.getItem('psg-sidebar-collapsed');if(s==='1'||(s===null&&window.innerWidth<1280)){document.documentElement.classList.add('sb-collapsed')}}catch(e){}</script>
     </head>
     <body>
         <a class="skip" href="#main">Skip to content</a>
-        <header>
-            <div class="bar">
-                <a class="logo" href="index.html" aria-label="Purdue Student Government home">
-                    <img src="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/6372275c-51dc-456b-8023-89463fa89a3a/PSG+Logo.png?format=500w" alt="Purdue Student Government">
-                </a>
-                <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
-                <nav id="nav" aria-label="Main"><ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li class="dd">
-                        <button type="button" aria-haspopup="true" style="color:var(--gold)">Our Organization</button>
-                        <ul>
-                            <li><a href="executive.html" aria-current="page">Cabinet</a></li>
-                            <li><a href="board.html">Board of Directors</a></li>
-                            <li><a href="senate.html">Senate</a></li>
-                            <li><a href="court.html">Supreme Court</a></li></ul></li>
-                            <li><a href="resources.html">Resources</a></li>
-                            <li><a class="btn gold sm nav-cta" href="https://forms.office.com/Pages/ResponsePage.aspx?id=Ob0wQVN8nEGx5YdY1tY_IUtuJT9eGOtPvUuR2AKqNdZURTdQOU5TT1U5Q0UxVEdRQk5XRko2MVpOQSQlQCN0PWcu">Share a concern</a></li>
-                        </ul>
-                </nav>
-            </div>
-        </header>
+        <header class="topbar">
+<a class="topbar-logo" href="index.html" aria-label="Purdue Student Government home"><img src="img/circle logo (2).png" alt="Purdue Student Government" width="44" height="44"></a>
+<button class="menu-btn" id="burger" type="button" aria-expanded="false" aria-controls="sidebar">Menu</button>
+</header>
+<div class="sb-scrim" id="sbScrim" aria-hidden="true"></div>
+
+<!-- ================================================================
+     SIDEBAR NAVIGATION (Canva-style, expandable)
+     To add a link: copy an <li> below. Groups use <li class="sb-group">
+     with a <div class="sb-sub"><ul>...</ul></div> inside.
+     The same block is on every page. Set on the link
+     for the page the visitor is on.
+     ================================================================ -->
+<aside class="sidebar" id="sidebar" aria-label="Site navigation">
+<div class="sb-head">
+<a class="sb-logo" href="index.html" aria-label="Purdue Student Government home">
+<img class="wide" src="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/6372275c-51dc-456b-8023-89463fa89a3a/PSG+Logo.png?format=500w" alt="">
+<img class="mark" src="img/circle logo (2).png" alt="" width="44" height="44">
+</a>
+<button class="sb-collapse" id="sbCollapse" type="button" aria-expanded="true" aria-label="Collapse menu"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg></button>
+</div>
+
+<div class="sb-scroll">
+<nav id="nav" aria-label="Main"><ul class="sb-list">
+
+<li><a class="sb-link" href="index.html" title="Home"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="sb-label">Home</span></a></li>
+
+<li class="sb-group">
+<button class="sb-link sb-btn" type="button" title="Our Organization" aria-expanded="false" aria-controls="sub-org"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2.5 10 12 3.5 21.5 10z"/></svg><span class="sb-label">Our Organization</span><svg class="sb-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="sb-sub" id="sub-org"><ul>
+<li><a class="sb-link" href="executive.html" aria-current="page"><span class="sb-label">Cabinet</span></a></li>
+<li><a class="sb-link" href="board.html"><span class="sb-label">Board of Directors</span></a></li>
+<li class="sb-group">
+<div class="sb-row">
+<a class="sb-link" href="senate.html"><span class="sb-label">Senate</span></a>
+<button class="sb-chev" type="button" aria-expanded="false" aria-controls="sub-senate" aria-label="Show Senate committees"><svg class="sb-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+<div class="sb-sub" id="sub-senate"><ul>
+<li><a class="sb-link" href="senate.html#ad-hoc-committees"><span class="sb-label">Ad Hoc Committee</span></a></li>
+<li><a class="sb-link" href="senate.html#standing-committees"><span class="sb-label">Standing Committee</span></a></li>
+</ul></div>
+</li>
+<li><a class="sb-link" href="court.html"><span class="sb-label">Supreme Court</span></a></li>
+</ul></div>
+</li>
+
+<li class="sb-group">
+<div class="sb-row">
+<a class="sb-link" href="resources.html" title="Resources"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7h8"/></svg><span class="sb-label">Resources</span></a>
+<button class="sb-chev" type="button" aria-expanded="false" aria-controls="sub-resources" aria-label="Show resources links"><svg class="sb-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+<div class="sb-sub" id="sub-resources"><ul>
+<li class="sb-group">
+<div class="sb-row">
+<a class="sb-link" href="resources.html#psg-resources"><span class="sb-label">PSG Resources</span></a>
+<button class="sb-chev" type="button" aria-expanded="false" aria-controls="sub-psg" aria-label="Show PSG resource links"><svg class="sb-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+<div class="sb-sub" id="sub-psg"><ul>
+<li><a class="sb-link" href="https://purduesg.org/legislation-and-voting"><span class="sb-label">Bills</span><svg class="sb-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+<li><a class="sb-link" href="https://purduesg.org/2026-2027-budget"><span class="sb-label">Budget</span><svg class="sb-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+<li><a class="sb-link" href="https://purduesg.org/governing-documents"><span class="sb-label">Governing Documents</span><svg class="sb-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+<li><a class="sb-link" href="https://purduesg.org/meetings"><span class="sb-label">Meeting Minutes</span><svg class="sb-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+</ul></div>
+</li>
+<li><a class="sb-link" href="resources.html#purdue-resources"><span class="sb-label">Purdue Resources</span></a></li>
+</ul></div>
+</li>
+
+</ul></nav>
+</div>
+
+<!-- opens the concern form -->
+<div class="sb-foot">
+<a class="sb-link sb-cta" href="https://forms.office.com/Pages/ResponsePage.aspx?id=Ob0wQVN8nEGx5YdY1tY_IUtuJT9eGOtPvUuR2AKqNdZURTdQOU5TT1U5Q0UxVEdRQk5XRko2MVpOQSQlQCN0PWcu" title="Share a concern"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z"/></svg><span class="sb-label">Share a concern</span></a>
+</div>
+</aside>
         <main id="main">
             <section class="page-hero" style="background: linear-gradient(rgba(14,13,11,.8), rgba(14,13,11,.88)),url('Cabinet_Photos/Cabinet.jpg') center/cover;">>
                 <div class="wrap">
@@ -81,11 +138,11 @@
                             </div>
                         </article>
                         <article class="person ph reveal">
-                            <img src="Cabinet_Photos/IMG_0884Starmer_Lily.jpg"Lily Anna Starmer" loading="lazy">
+                            <img src="Cabinet_Photos/IMG_0884Starmer_Lily.jpg" alt="Lily Anna Starmer" loading="lazy">
                             <div>
                                 <h3>Lily Anna Starmer</h3>
                                 <span class="role">Vice President</span>
-                                <p>Mechanical Engineering<br>Class of 2029</p>
+                                <p>Mechanical Engineering<br>Class of 2029</p>s
                             </div>
                         </article>
                     </div>
