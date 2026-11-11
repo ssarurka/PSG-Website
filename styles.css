@@ -781,6 +781,35 @@ h2.big em {
   margin-top: 56px;
 }
 
+.branches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 56px;
+}
+
+/* ⬇️ PASTE HERE: Three branches background image ⬇️ */
+#who {
+  position: relative;
+  background-image: url("img/purdue_arch2.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#who::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(250, 246, 238, 0.8);  /* matches your --cream color */
+  z-index: 0;
+}
+
+#who .wrap {
+  position: relative;
+  z-index: 1;
+}
+
 /* Shared box style: used by .card and .person so every box matches.
    Change the look here and both update. */
 .card,
