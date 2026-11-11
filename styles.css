@@ -413,12 +413,29 @@ html.sb-collapsed .sb-collapse .sb-ico {
 }
 
 /* ---- collapsed icon rail (desktop) ---- */
+/* Gradient sidebar (desktop only) */
 @media (min-width: 981px) {
-  html.sb-collapsed .sb-head {
-    flex-direction: column;
-    justify-content: center;
-    gap: 10px;
-    padding: 14px 0 10px;
+  /* Expanded: solid black on the left, fading to see-through on the right */
+  .sidebar {
+    background: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, .35) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* Collapsed rail: completely black */
+  html.sb-collapsed .sidebar {
+    background: #000;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  html:not(.sb-collapsed) .sidebar {
+    box-shadow: 0 0 60px rgba(0, 0, 0, .35);
+  }
+}
+
+  html:not(.sb-collapsed) .sidebar {
+    box-shadow: 0 0 60px rgba(0, 0, 0, .35);
   }
 
   html.sb-collapsed .sb-logo .wide {
@@ -456,7 +473,7 @@ html.sb-collapsed .sb-collapse .sb-ico {
     padding-left: 10px;
     padding-right: 10px;
   }
-}
+
 
 /* ---- mid-size screens: keep room for the rail only; expanded sidebar floats ---- */
 @media (min-width: 981px) and (max-width: 1279px) {
@@ -515,6 +532,7 @@ html.sb-collapsed .sb-collapse .sb-ico {
     visibility: hidden;
     transition: transform .28s ease, visibility 0s .28s;
   }
+
 
   html.sb-open .sidebar {
     transform: none;
