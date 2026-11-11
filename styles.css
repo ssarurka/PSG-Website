@@ -147,12 +147,6 @@ html {
   scroll-padding-top: 24px;   /* keeps anchor targets off the very top edge */
 }
 
-/* Page content makes room for the sidebar */
-body {
-  padding-left: var(--sb-cur);
-  transition: padding-left .28s ease;
-}
-
 .sidebar {
   position: fixed;
   top: 0;
