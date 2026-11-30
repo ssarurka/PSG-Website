@@ -2,6 +2,16 @@
   "note": "PSG calendar events. Edit them from the calendar page’s admin mode; see docs/calendar.md for what each field means.",
   "events": [
     {
+      "id": "delete-2026-11-04",
+      "title": "delete",
+      "category": "senate-full",
+      "campus": "west-lafayette",
+      "location": "d",
+      "date": "2026-11-04",
+      "startTime": "19:00",
+      "endTime": "20:00"
+    },
+    {
       "id": "testing-2026-11-04",
       "title": "Testing",
       "category": "senate-csra",
