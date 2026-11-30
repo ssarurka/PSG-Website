@@ -1460,3 +1460,327 @@ html{
     width: 70%;
     max-width: none;
 }
+
+.sustainability-block {
+    margin: 35px 0;
+}
+
+.sustainability-block .college-heading {
+    margin-bottom: 20px;
+}
+
+/* Overall Horizontal Box */
+.committee.sustainability-committee {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    margin: 20px auto 35px;
+    padding: 22px;
+    background: #f7f5ef;
+    border: 1px solid rgba(190, 155, 80, .4);
+    border-radius: var(--r);
+}
+
+/* Photograph */
+.sustainability-committee .person {
+    flex: 1.4;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(190, 155, 80, .6);
+    border-radius: var(--r);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .10);
+    line-height: 0;
+}
+
+.sustainability-committee .person img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    max-height: none;
+    object-fit: contain;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* Description */
+.sustainability-description {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 12px;
+    text-align: left;
+}
+
+.sustainability-description p {
+    margin: 0;
+    color: #4a463d;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* Gold Accent */
+.sustainability-description::before {
+    content: "OUR MISSION";
+    display: block;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    margin-bottom: 15px;
+}
+
+.team-block {
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+/* Reduce space above each new committee heading */
+.team-block .college-heading {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* Reduce space below each committee box */
+.team-block .committee {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* Keep consecutive committees closer together */
+.team-block + .team-block {
+    margin-top: 0;
+}
+
+/* Mobile */
+@media (max-width: 750px) {
+    .committee.sustainability-committee {
+        flex-direction: column;
+        padding: 12px;
+        gap: 15px;
+    }
+
+    .sustainability-committee .person {
+        width: 100%;
+    }
+
+    .sustainability-description {
+        width: 100%;
+        padding: 15px 8px;
+    }
+
+    .sustainability-description p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+}
+
+
+:root {
+    --sidebar-width: 74px;
+}
+
+/* =================================
+   PAGE LAYOUT
+================================= */
+
+.page-content {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    box-sizing: border-box;
+    padding: 35px clamp(18px, 4vw, 55px);
+}
+
+/* =================================
+   MAIN COMMITTEE CARD
+================================= */
+
+.committee-section {
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    margin: 0 auto 35px;
+    padding: 25px;
+    background: #f7f5ef;
+    border: 1px solid rgba(190, 155, 80, .4);
+    border-radius: var(--r);
+}
+
+/* =================================
+   COMMITTEE OVERVIEW
+================================= */
+
+.committee-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
+    align-items: center;
+    gap: 35px;
+}
+
+.committee-photo {
+    width: 100%;
+    min-width: 0;
+}
+
+.committee-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+    border-radius: var(--r);
+    border: 1px solid rgba(190, 155, 80, .5);
+    box-shadow: 0 5px 15px rgba(0,0,0,.10);
+}
+
+.committee-info {
+    min-width: 0;
+}
+
+.committee-info h2 {
+    font-family: var(--display);
+    font-size: clamp(2rem, 3vw, 2.7rem);
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 8px 0 15px;
+    color: var(--ink);
+}
+
+.committee-info p {
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.8;
+    color: #4a463d;
+    margin: 0;
+}
+
+.committee-label {
+    font-family: var(--body);
+    color: var(--old);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+/* =================================
+   EXECUTIVE DIRECTORS SECTION
+================================= */
+
+.committee-leadership {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(190, 155, 80, .4);
+}
+
+.leadership-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.leadership-heading span {
+    font-family: var(--body);
+    color: var(--old);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.leadership-heading h3 {
+    font-family: var(--display);
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 6px 0 0;
+    color: var(--ink);
+}
+
+/* =================================
+   EXECUTIVE CARD GRID
+================================= */
+
+.committee-leadership .executive-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Individual executive card */
+.committee-leadership .executive-card {
+    flex: 0 0 210px;
+    width: 210px;
+    max-width: 210px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px;
+    margin: 0;
+    text-align: center;
+    background: #fffdf8;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.committee-leadership .executive-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Executive photo */
+.committee-leadership .executive-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    margin: 0 auto;
+}
+
+/* Executive name */
+.committee-leadership .executive-card h4 {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+    margin: 13px 0 7px;
+    text-align: center;
+}
+
+/* Executive position */
+.committee-leadership .executive-card p.executive-role {
+    font-family: var(--body);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--old);
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    line-height: 1.4;
+    margin: 0 0 9px;
+    text-align: center;
+}
+
+/* Academic majors */
+.committee-leadership .executive-card p.executive-major {
+    font-family: var(--body);
+    font-size: 13px;
+    font-weight: 400;
+    color: #625d53;
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1.5;
+    margin: 0;
+    text-align: center;
+}
