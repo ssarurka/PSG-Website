@@ -29,6 +29,16 @@
           "url": "https://www.youtube.com/watch?v=ItZQQymsqi0"
         }
       ]
+    },
+    {
+      "id": "general-meeting-2026-12-02",
+      "title": "General Meeting",
+      "category": "senate-full",
+      "campus": "west-lafayette",
+      "location": "d",
+      "date": "2026-12-02",
+      "startTime": "19:00",
+      "endTime": "20:00"
     }
   ]
 }
