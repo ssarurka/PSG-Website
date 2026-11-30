@@ -2,16 +2,6 @@
   "note": "PSG calendar events. Edit them from the calendar page’s admin mode; see docs/calendar.md for what each field means.",
   "events": [
     {
-      "id": "dbbrebhrh-2026-11-04",
-      "title": "dbbrebhrh",
-      "category": "senate-full",
-      "campus": "west-lafayette",
-      "location": "wetrh",
-      "date": "2026-11-04",
-      "startTime": "19:00",
-      "endTime": "20:00"
-    },
-    {
       "id": "rthrhgrgbrthb-2026-11-04",
       "title": "rthrhgrgbrthb",
       "category": "senate-full",
