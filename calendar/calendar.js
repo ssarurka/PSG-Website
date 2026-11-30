@@ -59,6 +59,10 @@ let events = [];               // events that passed the checks
 let rawData = { events: [] };  // the file as loaded (admin mode edits this)
 let loaded = false;
 let loadError = false;
+/* Once admin mode has loaded the latest events from GitHub, the copy on
+   this server must not replace them (it can be older, and it can arrive
+   later because both load at the same time after a reload). */
+let adminOwnsData = false;
 let upObserver = null;
 
 /* Admin mode plugs into these. */
@@ -143,9 +147,11 @@ async function loadEvents() {
   try {
     const res = await fetch(eventsUrl(), { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    setData(await res.json());
+    const json = await res.json();
+    if (!adminOwnsData) setData(json);
   } catch (e) {
     console.error('Calendar: could not load events.', e);
+    if (adminOwnsData) return;
     loadError = true;
     render();
   }
@@ -1062,7 +1068,11 @@ const api = {
   hooks,
   isLocal,
   sampleMode,
-  setData,
+  /* Admin mode's copy (straight from GitHub) always wins. */
+  setData(data) {
+    adminOwnsData = true;
+    setData(data);
+  },
   render,
   announce,
   today,
