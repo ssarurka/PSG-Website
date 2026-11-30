@@ -1,0 +1,182 @@
+{
+  "note": "MADE-UP SAMPLE EVENTS for trying the calendar on your own computer (open calendar.html?sample on localhost). None of these are real PSG events. Real events live in events.json.",
+  "events": [
+    {
+      "id": "sample-senate-fall",
+      "title": "Student Senate meeting",
+      "category": "senate-full",
+      "campus": "west-lafayette",
+      "location": "Stewart Center (STEW) 214",
+      "online": "https://example.com/senate-livestream",
+      "date": "2026-08-26",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "repeat": { "every": "week", "until": "2026-12-09" },
+      "skip": ["2026-11-25"],
+      "description": "Weekly meeting of the full Student Senate. Visitors are introduced at the start of each meeting.",
+      "changes": {
+        "2026-11-18": {
+          "links": [
+            { "type": "minutes", "url": "https://example.com/minutes-2026-11-18" },
+            { "type": "recording", "url": "https://example.com/recording-2026-11-18" }
+          ]
+        },
+        "2026-12-02": {
+          "location": "Purdue Memorial Union (PMU) 118",
+          "note": "Room change this week only.",
+          "links": [
+            { "type": "legislation", "url": "https://example.com/legislation-2026-12-02" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sample-csra-fall",
+      "title": "Campus and Student Resource Affairs Committee",
+      "category": "senate-csra",
+      "campus": "west-lafayette",
+      "location": "Wilmeth Active Learning Center (WALC) 1121",
+      "date": "2026-09-01",
+      "startTime": "19:00",
+      "endTime": "20:00",
+      "repeat": { "every": "week", "until": "2026-12-08" }
+    },
+    {
+      "id": "sample-fa-fall",
+      "title": "Financial Affairs Committee",
+      "category": "senate-fa",
+      "campus": "west-lafayette",
+      "location": "Krach Leadership Center (KLC) 270",
+      "date": "2026-08-31",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "repeat": { "every": "week", "until": "2026-12-07" },
+      "description": "Reviews PSG Small Grant applications from student organizations.",
+      "changes": {
+        "2026-11-30": { "cancelled": true, "note": "No small grant applications to review this week." }
+      }
+    },
+    {
+      "id": "sample-uaa-fall",
+      "title": "University and Academic Affairs Committee",
+      "category": "senate-uaa",
+      "campus": "west-lafayette",
+      "location": "Lawson Computer Science Building (LWSN) 1142",
+      "date": "2026-09-03",
+      "startTime": "17:00",
+      "endTime": "18:00",
+      "repeat": { "every": "week", "interval": 2, "until": "2026-12-10" }
+    },
+    {
+      "id": "sample-roundtable",
+      "title": "Student organization roundtable",
+      "category": "psg-wide",
+      "campus": "west-lafayette",
+      "location": "Purdue Memorial Union (PMU) 241",
+      "date": "2026-12-01",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "repeat": { "every": "month", "until": "2027-04-30" },
+      "description": "Leaders of any student organization can bring questions and ideas to PSG."
+    },
+    {
+      "id": "sample-town-hall",
+      "title": "PSG town hall",
+      "category": "psg-wide",
+      "campus": "west-lafayette",
+      "location": "Purdue Memorial Union (PMU) North Ballroom",
+      "online": "https://example.com/town-hall-stream",
+      "date": "2026-12-02",
+      "startTime": "18:30",
+      "endTime": "20:00",
+      "description": "Ask the Student Body President and Vice President anything.\nFree pizza while it lasts.",
+      "links": [
+        { "type": "rsvp", "url": "https://example.com/town-hall-rsvp" }
+      ]
+    },
+    {
+      "id": "sample-indy-meetup",
+      "title": "Meet PSG in Indianapolis",
+      "category": "psg-wide",
+      "campus": "indianapolis",
+      "location": "Campus Center 305",
+      "date": "2026-12-03",
+      "startTime": "12:00",
+      "endTime": "13:00"
+    },
+    {
+      "id": "sample-coffee",
+      "title": "Coffee with PSG",
+      "category": "psg-wide",
+      "campus": "west-lafayette",
+      "location": "Lawson Commons",
+      "date": "2026-12-04",
+      "startTime": "08:30",
+      "endTime": "10:00"
+    },
+    {
+      "id": "sample-cards",
+      "title": "Holiday card making",
+      "category": "psg-wide",
+      "campus": "west-lafayette",
+      "location": "Purdue Memorial Union (PMU) 118",
+      "date": "2026-12-08",
+      "startTime": "17:00",
+      "endTime": "19:00",
+      "cancelled": true,
+      "note": "Moved to the spring semester."
+    },
+    {
+      "id": "sample-study-break",
+      "title": "Finals study break",
+      "category": "psg-wide",
+      "campus": "west-lafayette",
+      "location": "Hicks Undergraduate Library",
+      "date": "2026-12-10",
+      "startTime": "21:00",
+      "endTime": "23:00"
+    },
+    {
+      "id": "sample-tabling",
+      "title": "Welcome back tabling",
+      "category": "psg-wide",
+      "campus": "west-lafayette",
+      "location": "Purdue Memorial Union (PMU)",
+      "date": "2027-01-20",
+      "endDate": "2027-01-22",
+      "allDay": true
+    },
+    {
+      "id": "sample-senate-spring",
+      "title": "Student Senate meeting",
+      "category": "senate-full",
+      "campus": "west-lafayette",
+      "location": "Stewart Center (STEW) 214",
+      "date": "2027-01-13",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "repeat": { "every": "week", "until": "2027-04-28" },
+      "skip": ["2027-03-17"]
+    },
+    {
+      "id": "sample-statehouse",
+      "title": "Purdue Day at the Statehouse",
+      "category": "psg-wide",
+      "campus": "all",
+      "location": "Indiana Statehouse, Indianapolis",
+      "date": "2027-02-10",
+      "allDay": true,
+      "description": "Students meet state legislators to talk about issues that matter to Purdue."
+    },
+    {
+      "id": "sample-broken",
+      "title": "Broken sample event (ends before it starts)",
+      "category": "psg-wide",
+      "campus": "west-lafayette",
+      "location": "Somewhere",
+      "date": "2026-12-05",
+      "startTime": "15:00",
+      "endTime": "14:00"
+    }
+  ]
+}

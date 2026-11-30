@@ -1,0 +1,2 @@
+# Calendar files must keep CRLF line endings (RFC 5545), so git stores them as-is.
+*.ics -text
