@@ -54,6 +54,11 @@ test('a save over someone else’s newer change is flagged as a conflict', async
   await assert.rejects(store.save({ events: [] }, 'm', 'v1'), e => e.conflict === true && e.status === 409);
 });
 
+test('a branch without the events file gets a message that names the branch', async () => {
+  fakeFetch([{ status: 404, body: { message: 'Not Found' } }]);
+  await assert.rejects(new GitHubStore('TOKEN', target).load(), /“main” branch of psg\/site doesn’t have the calendar file \(data\/events\.json\)/);
+});
+
 test('accounts without write access are turned away with a clear message', async () => {
   fakeFetch([
     { status: 200, body: { login: 'someone' } },

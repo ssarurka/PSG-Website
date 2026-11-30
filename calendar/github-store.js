@@ -87,7 +87,21 @@ export class GitHubStore {
 
   async load() {
     const ref = encodeURIComponent(this.branch);
-    const file = await this.request('GET', `/repos/${this.repo}/contents/${this.path}?ref=${ref}`);
+    let file;
+    try {
+      file = await this.request('GET', `/repos/${this.repo}/contents/${this.path}?ref=${ref}`);
+    } catch (e) {
+      // checkAccess() already confirmed the repository, so the file or
+      // branch is what's missing (for example, before the calendar is merged).
+      if (e.status === 404) {
+        const error = new Error(`The “${this.branch}” branch of ${this.repo} doesn’t have the calendar file (${decodeURIComponent(this.path)}) yet. ` +
+          'It appears once the calendar is merged into that branch. To test before then, open the calendar on your own computer ' +
+          'and add ?branch= with the name of a branch that has it (see docs/calendar.md).');
+        error.status = 404;
+        throw error;
+      }
+      throw e;
+    }
     const text = file.content
       ? fromBase64(file.content)
       : await this.request('GET', `/repos/${this.repo}/contents/${this.path}?ref=${ref}`, null, 'application/vnd.github.raw');
