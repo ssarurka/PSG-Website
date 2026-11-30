@@ -129,8 +129,8 @@ export const SETTINGS = {
   sampleEventsUrl: 'data/events.sample.json',
 
   /* The public address of the calendar page, used for links inside
-     subscription feeds. Fill in once the .purdue.edu address is known,
-     for example 'https://psg.purdue.edu/calendar.html'. */
+     subscription feeds. Fill in once the site's address is final,
+     for example 'https://purduestudentgov.org/calendar.html'. */
   calendarPageUrl: '',
 
   /* Where admin mode saves events. Admins need write access to this repo. */

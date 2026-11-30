@@ -66,7 +66,9 @@ Changing the body, the all-day setting or the repeat schedule can't apply to jus
 
 ### When changes show up
 
-Saving updates GitHub immediately. The public page shows the change after the .purdue.edu server next updates from GitHub (see [Hosting](#hosting-and-how-fast-changes-go-live)). Subscribed calendar apps check every few hours, so a last-minute change can take a while to reach someone's phone. The website itself is always the most current.
+Saving updates GitHub immediately, and the public site shows the change about a minute later, once Vercel republishes it (see [Hosting](#hosting-and-how-fast-changes-go-live)). Subscribed calendar apps check every few hours, so a last-minute change can take a while to reach someone's phone. The website itself is always the most current.
+
+Admin mode always edits the live calendar, even when you open it from a Vercel preview link.
 
 ### Trying it without touching the real calendar
 
@@ -122,24 +124,23 @@ Admins need **write access** to the repository (repository **Settings → Collab
 2. **Create a Cloudflare Worker** (the free plan is enough), paste in `admin-auth/worker.js` and add these variables:
    - `GITHUB_CLIENT_ID`: from the app.
    - `GITHUB_CLIENT_SECRET`: from the app. Add it as a secret.
-   - `ALLOWED_ORIGINS`: the site's address, for example `https://psg.purdue.edu`. To test locally, also add `http://localhost:8766`, separated by a comma.
+   - `ALLOWED_ORIGINS`: the site's address, for example `https://purduestudentgov.org`. To test locally, also add `http://localhost:8766`, separated by a comma.
 3. **Put the Worker's address in `authServiceUrl`** in `calendar/config.js`.
 
 Signing in this way only works for people who also have write access to the repository.
 
+Since the site runs on Vercel, this service could instead be adapted into a Vercel Function in the same project, which avoids a separate Cloudflare account. It isn't built that way yet.
+
 ### Hosting and how fast changes go live
 
-The public page reads `data/events.json` from the same server as the rest of the site. How fast an admin's save appears depends on how the .purdue.edu server gets files from GitHub:
+The site is hosted on **Vercel**, connected to this GitHub repository. In Vercel's project settings, use the "Other" framework preset with no build command; the site is plain files.
 
-- **If it pulls on every change or every few minutes:** nothing else to do.
-- **If it pulls daily or less often, or by hand:** move the events to a small **public** repository published with GitHub Pages. It's public data anyway. Then:
-  - Set `eventsUrl` in `calendar/config.js` to that site's `events.json` address.
-  - Point `github` at the new repository.
-  - Move the workflow and the `feeds/` folder there.
+- **Every push to `main` republishes the site.** Every admin save is a commit to `main`, so saved events reach visitors in about a minute. When the subscription feeds update, that's one more commit and one more deployment.
+- **Pull requests and other branches get preview links.** The public calendar works on them, but admin mode always saves to the live calendar on `main`, even from a preview link. To try saving safely, use `?branch=` on your own computer (below).
+- **The repository must be public, or the Vercel project on the Pro plan.** Vercel's free Hobby plan [doesn't support collaboration on private repositories](https://vercel.com/docs/deployments/troubleshoot-project-collaboration): only commits by the Vercel project's owner deploy. Calendar saves are commits by each admin, so on a private repository they'd never go live. If Vercel shows deployments as blocked with "does not support collaboration", this is why.
+- **Deployments per day are capped** on Vercel's free plan. Normal editing stays well under the cap. If saves ever stop showing up, check the project's Deployments page on Vercel.
 
-  Saves then go live in about a minute, whatever the server does, and admins only need access to the events repository, not the whole website. Ask IT whether .purdue.edu pages may load data from github.io.
-
-Set `calendarPageUrl` in `calendar/config.js` once the public address is known, so subscription feeds can link back to each event.
+Once the public address is final, set `calendarPageUrl` in `calendar/config.js` (for example `https://purduestudentgov.org/calendar.html`), so subscription feeds can link back to each event.
 
 ### Testing admin mode against a branch
 
@@ -150,7 +151,7 @@ On your own computer, add `?branch=NAME` to the calendar address (for example `h
 `.github/workflows/calendar.yml` runs on every change to the events or calendar code:
 
 - It runs the tests and checks every event. A red X on a commit means an event has a problem; it's hidden from the calendar until fixed, and the run's log says which event and why.
-- On `main`, it rebuilds `feeds/*.ics` and commits them. If `main` is protected against direct pushes, allow GitHub Actions to push, or the feeds won't update.
+- On `main`, it rebuilds `feeds/*.ics` and commits them. If `main` is protected against direct pushes, allow GitHub Actions to push, or the feeds won't update. The feed commit makes Vercel deploy a second time, which is expected.
 
 ### The events file
 

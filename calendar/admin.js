@@ -270,7 +270,7 @@ function renderAdminBar() {
     : store.branch !== SETTINGS.github.branch
       ? `Signed in as ${userName}. Testing: saves go to the “${store.branch}” branch on GitHub, not the live calendar. ` +
         'After you sign out, this page shows the copy of the events on this computer, which won’t have these saves until it’s updated from GitHub.'
-      : `Signed in as ${userName}. Saving updates the calendar on GitHub right away; the public site shows changes after its next update.`;
+      : `Signed in as ${userName}. Saves go to the live calendar on GitHub, and visitors see them about a minute later.`;
 
   const bar = h('div', { class: 'cal-adminbar', role: 'region', 'aria-label': 'Admin mode' },
     h('p', {}, h('strong', {}, 'Admin mode. '), where),

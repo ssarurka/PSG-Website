@@ -19,7 +19,7 @@
      GITHUB_CLIENT_SECRET  from the GitHub App (add it as a secret)
      ALLOWED_ORIGINS       the site addresses allowed to use this service,
                            comma-separated, e.g.
-                           https://psg.purdue.edu,http://localhost:8766
+                           https://purduestudentgov.org,http://localhost:8766
    Setup steps are in docs/calendar.md.
    ========================================================================== */
 
