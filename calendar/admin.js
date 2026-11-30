@@ -26,7 +26,7 @@ import {
 } from './series.js';
 import { serializeData } from './serialize.js';
 import { GitHubStore } from './github-store.js';
-import { h, icon } from './dom.js';
+import { h, icon, breakable } from './dom.js';
 
 let api = null;            // the public calendar (calendar.js)
 let store = null;          // GitHubStore or LocalStore
@@ -282,7 +282,7 @@ function renderAdminBar() {
       ? h('div', { class: 'cal-problems' },
         h('strong', {}, `${plural(problems.length, 'event')} ${problems.length === 1 ? 'has a problem and is' : 'have problems and are'} hidden from visitors:`),
         h('ul', {}, problems.map(r => h('li', {},
-          `${r.title || r.id || 'Untitled event'}: ${r.errors[0].message} `,
+          `${breakable(r.title || r.id || 'Untitled event')}: ${r.errors[0].message} `,
           h('button', { type: 'button', class: 'cal-linkbtn', onclick: () => openEditor({ mode: 'event', id: r.id, index: r.index }) }, 'Fix')))))
       : null);
   api.adminSlot().replaceChildren(bar);

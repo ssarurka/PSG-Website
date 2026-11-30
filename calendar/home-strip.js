@@ -9,7 +9,7 @@ import * as T from './time.js';
 import { expand, lastDay } from './recurrence.js';
 import { validateData } from './validate.js';
 import { categoryInfo, campusName } from './catalog.js';
-import { h } from './dom.js';
+import { h, breakable } from './dom.js';
 
 const list = document.getElementById('homeEvents');
 // On your own computer, index.html?sample shows the made-up sample events.
@@ -35,9 +35,9 @@ function card(o) {
     },
     h('span', { class: 'home-event-date' }, T.formatDateShort(date)),
     h('span', {}, h('span', { class: 'cal-tag' }, info.tag)),
-    h('h3', {}, o.title),
-    h('p', {}, o.cancelled ? `Cancelled${o.note ? `: ${o.note}` : ''}` : whenText(o)),
-    place ? h('p', {}, [campus, place].filter(Boolean).join(' · ')) : null));
+    h('h3', {}, breakable(o.title)),
+    h('p', {}, o.cancelled ? `Cancelled${o.note ? `: ${breakable(o.note)}` : ''}` : whenText(o)),
+    place ? h('p', {}, breakable([campus, place].filter(Boolean).join(' · '))) : null));
 }
 
 async function show() {

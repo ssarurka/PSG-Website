@@ -16,9 +16,9 @@ import { CATEGORIES, CAMPUSES, SETTINGS, TIME_ZONE_LABEL } from './config.js';
 import * as T from './time.js';
 import { expand, describeRepeat, findOccurrence, lastDay } from './recurrence.js';
 import { validateData } from './validate.js';
-import { categoryInfo, campusName, matchesBody, linkLabel } from './catalog.js';
+import { categoryInfo, campusName, linkLabel } from './catalog.js';
 import { buildIcs } from './ics.js';
-import { h, icon, joinNodes } from './dom.js';
+import { h, icon, joinNodes, breakable } from './dom.js';
 
 
 /* ==========================================================================
@@ -28,7 +28,6 @@ import { h, icon, joinNodes } from './dom.js';
 const VIEWS = ['upcoming', 'week', 'month'];
 const VIEW_LABELS = { upcoming: 'Upcoming', week: 'Week', month: 'Month' };
 const TYPE_OPTIONS = [
-  { id: 'all', name: 'All events' },
   { id: 'repeating', name: 'Repeating' },
   { id: 'one-time', name: 'One-time' }
 ];
@@ -50,7 +49,7 @@ const state = {
   date: today(),
   day: null,          // open day panel (month and week views)
   event: null,        // open event, "eventId@originalDate"
-  filters: { body: 'all', campus: 'all', type: 'all' },
+  filters: { body: new Set(), campus: new Set(), type: new Set() },   // empty = all
   upCount: SETTINGS.upcomingPageSize,
   focusDate: null
 };
@@ -63,6 +62,9 @@ let loadError = false;
    this server must not replace them (it can be older, and it can arrive
    later because both load at the same time after a reload). */
 let adminOwnsData = false;
+/* While a signed-in admin's events are still loading, an event link that
+   the server's copy doesn't know yet (say, one just saved) is kept. */
+let adminLoading = false;
 let upObserver = null;
 
 /* Admin mode plugs into these. */
@@ -84,12 +86,17 @@ function readUrl() {
   state.date = T.isValidDate(p.get('date')) ? p.get('date') : today();
   state.day = T.isValidDate(p.get('day')) ? p.get('day') : null;
   state.event = event || null;
-  const body = p.get('body');
-  state.filters.body = body && categoryInfo(body) ? body : 'all';
-  const campus = p.get('campus');
-  state.filters.campus = CAMPUSES.some(c => c.id === campus) ? campus : 'all';
-  const type = p.get('type');
-  state.filters.type = TYPE_OPTIONS.some(t => t.id === type) ? type : 'all';
+  // Filters are comma-separated lists, e.g. body=senate-ia,senate-fa
+  const list = key => (p.get(key) || '').split(',').map(x => x.trim()).filter(Boolean);
+  state.filters.body = new Set(list('body').flatMap(id => {
+    const top = CATEGORIES.find(c => c.id === id);
+    if (top) return leavesOf(top);
+    const info = categoryInfo(id);
+    return info && info.isLeaf ? [id] : [];
+  }));
+  state.filters.campus = new Set(list('campus').filter(id => CAMPUSES.some(c => c.id === id)));
+  state.filters.type = new Set(list('type').filter(id => TYPE_OPTIONS.some(t => t.id === id)));
+  tidyFilters();
   state.upCount = SETTINGS.upcomingPageSize;
 }
 
@@ -102,8 +109,11 @@ function writeUrl(push) {
   if (state.view !== 'upcoming') p.set('date', state.date);
   if (state.day && state.view !== 'upcoming') p.set('day', state.day);
   if (state.event) p.set('event', state.event);
-  for (const [key, value] of Object.entries(state.filters)) if (value !== 'all') p.set(key, value);
-  const query = p.toString().replace(/=(?=&|$)/g, '').replace(/%40/g, '@');
+  for (const group of Object.keys(state.filters)) {
+    const value = filterParam(group);
+    if (value) p.set(group, value);
+  }
+  const query = p.toString().replace(/=(?=&|$)/g, '').replace(/%40/g, '@').replace(/%2C/g, ',');
   history[push ? 'pushState' : 'replaceState'](null, '', `${location.pathname}?${query}`);
 }
 
@@ -112,7 +122,7 @@ function resolveEventLink() {
   if (!state.event) return;
   const o = findOccurrence(events, state.event);
   if (!o) {
-    if (loaded) {
+    if (loaded && !adminLoading) {
       state.event = null;
       writeUrl(false);
     }
@@ -178,9 +188,9 @@ function setData(data) {
 function visibleBetween(from, to) {
   const f = state.filters;
   return expand(events, from, to).filter(o =>
-    matchesBody(o.category, f.body) &&
-    (f.campus === 'all' || o.campus === f.campus || o.campus === 'all') &&
-    (f.type === 'all' || (f.type === 'repeating') === o.repeating));
+    (!f.body.size || f.body.has(o.category)) &&
+    (!f.campus.size || f.campus.has(o.campus) || o.campus === 'all') &&
+    (!f.type.size || f.type.has(o.repeating ? 'repeating' : 'one-time')));
 }
 
 function groupByDay(occurrences, from, to) {
@@ -282,32 +292,73 @@ function goToday() {
   announce(els.title.textContent);
 }
 
-/* --- Filter menus: Body (with sub-options), Campus, Type --- */
+/* --- Filter menus: Body (with sub-options), Campus, Type ---
+   Each menu is a list of checkboxes, so visitors can pick any mix (say,
+   two Senate committees and Cabinet office hours). Nothing picked means
+   "All". Picking a body with sub-options (Senate) picks all of them and
+   shows them, so any can be unpicked; the body then shows as partly
+   picked. */
 
 const filterGroups = [];
 
-function radio(name, value, text, color) {
-  const input = h('input', { type: 'radio', name, value });
-  return h('label', { class: 'cal-radio' },
+/* The categories events are filed under, for one top-level body. */
+function leavesOf(top) {
+  return top.children && top.children.length ? top.children.map(c => c.id) : [top.id];
+}
+
+function optionsOf(group) {
+  if (group === 'body') return CATEGORIES.flatMap(leavesOf);
+  if (group === 'campus') return CAMPUSES.map(c => c.id);
+  return TYPE_OPTIONS.map(t => t.id);
+}
+
+/* Picking every option is the same as "All". */
+function tidyFilters() {
+  for (const [group, selected] of Object.entries(state.filters)) {
+    if (selected.size && optionsOf(group).every(id => selected.has(id))) selected.clear();
+  }
+}
+
+function hasFilters() {
+  return Object.values(state.filters).some(selected => selected.size > 0);
+}
+
+/* For the address bar: a fully picked body is written as its own id. */
+function filterParam(group) {
+  const selected = state.filters[group];
+  if (!selected.size) return '';
+  if (group !== 'body') return optionsOf(group).filter(id => selected.has(id)).join(',');
+  const out = [];
+  for (const top of CATEGORIES) {
+    const leaves = leavesOf(top);
+    const picked = leaves.filter(id => selected.has(id));
+    if (picked.length === leaves.length && leaves.length > 1) out.push(top.id);
+    else out.push(...picked);
+  }
+  return out.join(',');
+}
+
+function option(kind, value, text, color) {
+  return h('label', { class: 'cal-option' },
     color ? h('span', { class: 'cal-dot', style: { '--c': color } }) : null,
-    h('span', { class: 'cal-radio-text' }, text),
-    input);
+    h('span', { class: 'cal-option-text' }, text),
+    h('input', { type: 'checkbox', 'data-kind': kind, value }));
 }
 
 function buildFilters() {
-  const bodyOptions = [radio('cal-body', 'all', 'All')];
+  const bodyOptions = [option('all', 'all', 'All')];
   for (const top of CATEGORIES) {
-    bodyOptions.push(radio('cal-body', top.id, top.name, top.color));
-    if (top.children && top.children.length) {
+    const hasChildren = Boolean(top.children && top.children.length);
+    bodyOptions.push(option(hasChildren ? 'top' : 'item', top.id, top.name, top.color));
+    if (hasChildren) {
       bodyOptions.push(h('div', { class: 'cal-sub', 'data-parent': top.id, role: 'group', 'aria-label': `${top.name} options`, hidden: true },
-        radio(`cal-sub-${top.id}`, top.id, `All ${top.name}`),
-        top.children.map(c => radio(`cal-sub-${top.id}`, c.id, c.name))));
+        top.children.map(c => option('item', c.id, c.name))));
     }
   }
   const groups = [
     { id: 'body', label: 'Body', options: bodyOptions },
-    { id: 'campus', label: 'Campus', options: [radio('cal-campus', 'all', 'All campuses'), ...CAMPUSES.map(c => radio('cal-campus', c.id, c.name))] },
-    { id: 'type', label: 'Type', options: TYPE_OPTIONS.map(t => radio('cal-type', t.id, t.name)) }
+    { id: 'campus', label: 'Campus', options: [option('all', 'all', 'All campuses'), ...CAMPUSES.map(c => option('item', c.id, c.name))] },
+    { id: 'type', label: 'Type', options: [option('all', 'all', 'All events'), ...TYPE_OPTIONS.map(t => option('item', t.id, t.name))] }
   ];
 
   for (const g of groups) {
@@ -316,7 +367,7 @@ function buildFilters() {
       type: 'button', class: 'cal-filter-btn', 'aria-expanded': 'false', 'aria-controls': `calf-${g.id}`
     }, h('span', { class: 'cal-filter-label' }, `${g.label}:`), ' ', value, icon('down'));
     const pop = h('div', { class: 'cal-pop', id: `calf-${g.id}`, hidden: true },
-      h('fieldset', {}, h('legend', { class: 'cal-pop-legend' }, g.label), g.options));
+      h('fieldset', {}, h('legend', { class: 'cal-pop-legend' }, `${g.label}: pick any`), g.options));
     const wrap = h('div', { class: 'cal-filter' }, button, pop);
     button.addEventListener('click', () => togglePop(g.id));
     pop.addEventListener('change', e => onFilterChange(g.id, e.target));
@@ -346,9 +397,24 @@ function togglePop(id, open) {
 }
 
 function onFilterChange(group, input) {
-  if (!input || input.type !== 'radio') return;
-  if (group === 'body') state.filters.body = input.value;
-  else state.filters[group] = input.value;
+  if (!input || input.type !== 'checkbox') return;
+  const selected = state.filters[group];
+  const kind = input.dataset.kind;
+  if (kind === 'all') {
+    selected.clear();
+  } else if (kind === 'top') {
+    const leaves = leavesOf(CATEGORIES.find(c => c.id === input.value));
+    const allPicked = leaves.every(id => selected.has(id));
+    for (const id of leaves) {
+      if (allPicked) selected.delete(id);
+      else selected.add(id);
+    }
+  } else if (input.checked) {
+    selected.add(input.value);
+  } else {
+    selected.delete(input.value);
+  }
+  tidyFilters();
   state.upCount = SETTINGS.upcomingPageSize;
   writeUrl(false);
   render();
@@ -356,7 +422,7 @@ function onFilterChange(group, input) {
 }
 
 function clearFilters() {
-  state.filters = { body: 'all', campus: 'all', type: 'all' };
+  for (const selected of Object.values(state.filters)) selected.clear();
   writeUrl(false);
   render();
   announceResults();
@@ -374,32 +440,56 @@ function announceResults() {
   announce(`${plural(n, 'event')} ${state.view === 'month' ? 'in ' + T.formatMonthYear(state.date) : 'this week'} match your filters.`);
 }
 
-function updateFilters() {
-  const f = state.filters;
-  const bodyInfo = f.body === 'all' ? null : categoryInfo(f.body);
-  const topSelected = bodyInfo ? bodyInfo.top.id : 'all';
-
-  for (const g of filterGroups) {
-    for (const input of g.pop.querySelectorAll('input[type="radio"]')) {
-      let checked;
-      if (input.name === 'cal-body') checked = input.value === topSelected;
-      else if (input.name.startsWith('cal-sub-')) checked = input.value === f.body;
-      else checked = input.value === f[g.id];
-      input.checked = checked;
-      input.closest('.cal-radio').classList.toggle('is-checked', checked);
+/* The short text on each filter button: "All", one name, or "3 picked". */
+function filterSummary(group) {
+  const selected = state.filters[group];
+  if (!selected.size) return 'All';
+  const names = [];
+  if (group === 'body') {
+    for (const top of CATEGORIES) {
+      const leaves = leavesOf(top);
+      const picked = leaves.filter(id => selected.has(id));
+      if (!picked.length) continue;
+      if (picked.length === leaves.length) names.push(top.name);
+      else for (const id of picked) names.push(`${top.name}: ${categoryInfo(id).name}`);
     }
-    for (const sub of g.pop.querySelectorAll('.cal-sub')) sub.hidden = sub.dataset.parent !== topSelected;
+  } else if (group === 'campus') {
+    for (const c of CAMPUSES) if (selected.has(c.id)) names.push(c.name);
+  } else {
+    for (const t of TYPE_OPTIONS) if (selected.has(t.id)) names.push(t.name);
   }
+  return names.length === 1 ? names[0] : `${names.length} picked`;
+}
 
-  const set = (id, text, active) => {
-    const g = filterGroups.find(x => x.id === id);
-    g.value.textContent = text;
-    g.button.toggleAttribute('data-active', active);
-  };
-  set('body', !bodyInfo ? 'All' : bodyInfo.parent ? `${bodyInfo.parent.name}: ${bodyInfo.name}` : bodyInfo.name, Boolean(bodyInfo));
-  set('campus', f.campus === 'all' ? 'All' : campusName(f.campus), f.campus !== 'all');
-  set('type', TYPE_OPTIONS.find(t => t.id === f.type).name.replace('All events', 'All'), f.type !== 'all');
-  els.clear.hidden = f.body === 'all' && f.campus === 'all' && f.type === 'all';
+function updateFilters() {
+  for (const g of filterGroups) {
+    const selected = state.filters[g.id];
+    for (const input of g.pop.querySelectorAll('input[type="checkbox"]')) {
+      const kind = input.dataset.kind;
+      let checked = false;
+      let mixed = false;
+      if (kind === 'all') {
+        checked = selected.size === 0;
+      } else if (kind === 'top') {
+        const leaves = leavesOf(CATEGORIES.find(c => c.id === input.value));
+        const n = leaves.filter(id => selected.has(id)).length;
+        checked = n === leaves.length;
+        mixed = n > 0 && n < leaves.length;
+      } else {
+        checked = selected.has(input.value);
+      }
+      input.checked = checked;
+      input.indeterminate = mixed;
+      input.closest('.cal-option').classList.toggle('is-checked', checked || mixed);
+    }
+    for (const sub of g.pop.querySelectorAll('.cal-sub')) {
+      const leaves = leavesOf(CATEGORIES.find(c => c.id === sub.dataset.parent));
+      sub.hidden = !leaves.some(id => selected.has(id));
+    }
+    g.value.textContent = filterSummary(g.id);
+    g.button.toggleAttribute('data-active', selected.size > 0);
+  }
+  els.clear.hidden = !hasFilters();
 }
 
 
@@ -496,7 +586,7 @@ function weekEventList(occurrences) {
   return h('span', { class: 'cal-week-list' },
     shown.map(o => h('span', { class: 'cal-week-item' + (o.cancelled ? ' is-cancelled' : ''), style: { '--c': categoryInfo(o.category).top.color } },
       h('span', { class: 'cal-week-time' }, shortTime(o)),
-      h('span', { class: 'cal-week-title' }, o.title))),
+      h('span', { class: 'cal-week-title' }, breakable(o.title)))),
     occurrences.length > shown.length ? h('span', { class: 'cal-week-more' }, `+${occurrences.length - shown.length} more`) : null);
 }
 
@@ -558,7 +648,7 @@ function loadingNote() {
 
 function emptyNote(empty, period) {
   if (!empty) return null;
-  const filtered = state.filters.body !== 'all' || state.filters.campus !== 'all' || state.filters.type !== 'all';
+  const filtered = hasFilters();
   return h('p', { class: 'cal-note' },
     filtered ? `No events this ${period} match your filters. ` : `No events are posted for this ${period}. `,
     filtered ? h('button', { type: 'button', class: 'cal-linkbtn', onclick: clearFilters }, 'Clear filters') : null);
@@ -625,7 +715,7 @@ function renderUpcoming() {
     if (index >= state.upCount) state.upCount = Math.ceil((index + 1) / size) * size;
   }
   if (!all.length) {
-    const filtered = state.filters.body !== 'all' || state.filters.campus !== 'all' || state.filters.type !== 'all';
+    const filtered = hasFilters();
     els.main.replaceChildren(h('div', { class: 'cal-message' },
       filtered
         ? h('p', {}, 'No upcoming events match your filters. ',
@@ -679,9 +769,9 @@ function upcomingItem(o) {
     h('span', { class: 'cal-up-time' }, shortTime(o)),
     h('span', { class: 'cal-up-main' },
       h('span', { class: 'cal-tag' }, info.tag), ' ',
-      h('span', { class: 'cal-up-title' }, o.title),
+      h('span', { class: 'cal-up-title' }, breakable(o.title)),
       o.cancelled ? h('span', { class: 'cal-badge' }, 'Cancelled') : null),
-    where ? h('span', { class: 'cal-up-where' }, where) : null,
+    where ? h('span', { class: 'cal-up-where' }, breakable(where)) : null,
     icon('down', 'cal-ico cal-up-caret')),
     h('div', { class: 'cal-up-detail', id, hidden: !open }, open ? eventDetails(o) : null));
 }
@@ -821,7 +911,7 @@ function renderPanel() {
       renderDetailPanel(o);
       return;
     }
-    if (loaded) {
+    if (loaded && !adminLoading) {
       state.event = null;
       writeUrl(false);
     }
@@ -936,7 +1026,7 @@ function blockButton(o, position) {
     'aria-label': spokenSummary(o),
     onclick: () => openEvent(o.key)
   },
-  h('span', { class: 'cal-block-title' }, o.title),
+  h('span', { class: 'cal-block-title' }, breakable(o.title)),
   h('span', { class: 'cal-block-meta' }, (o.cancelled ? 'Cancelled · ' : '') + shortTime(o)));
 }
 
@@ -956,20 +1046,20 @@ function eventDetails(o, { heading = 'h4', headingId = null } = {}) {
     style: { '--c': info.top.color, '--ct': info.top.text }
   });
   if (o.cancelled) {
-    article.append(h('p', { class: 'cal-ev-cancel' }, h('strong', {}, 'Cancelled'), o.note ? `: ${o.note}` : ''));
+    article.append(h('p', { class: 'cal-ev-cancel' }, h('strong', {}, 'Cancelled'), o.note ? `: ${breakable(o.note)}` : ''));
   }
   article.append(h(heading, { class: 'cal-ev-title', id: headingId, tabindex: headingId ? '-1' : null },
     h('span', { class: 'cal-tag' }, info.tag), ' ',
-    h('span', { class: 'cal-ev-name' }, o.title)));
+    h('span', { class: 'cal-ev-name' }, breakable(o.title))));
   article.append(h('p', { class: 'cal-ev-when' }, whenText(o)));
   const where = whereText(o);
-  if (where) article.append(h('p', { class: 'cal-ev-where' }, where));
+  if (where) article.append(h('p', { class: 'cal-ev-where' }, breakable(where)));
   if (o.online) article.append(h('p', { class: 'cal-ev-online' }, h('a', { href: o.online }, 'Join online')));
-  if (o.note && !o.cancelled) article.append(h('p', { class: 'cal-ev-note' }, o.note));
-  if (o.description) article.append(h('p', { class: 'cal-ev-desc' }, o.description));
+  if (o.note && !o.cancelled) article.append(h('p', { class: 'cal-ev-note' }, breakable(o.note)));
+  if (o.description) article.append(h('p', { class: 'cal-ev-desc' }, breakable(o.description)));
   if (o.links && o.links.length) {
     article.append(h('p', { class: 'cal-ev-links' },
-      joinNodes(o.links.map(l => h('a', { href: l.url }, linkLabel(l))), ' · ')));
+      joinNodes(o.links.map(l => h('a', { href: l.url }, breakable(linkLabel(l)))), ' · ')));
   }
   const copyBtn = h('button', { type: 'button', class: 'cal-linkbtn' }, 'Copy link');
   copyBtn.addEventListener('click', () => copyLink(o, copyBtn));
@@ -1071,6 +1161,7 @@ const api = {
   /* Admin mode's copy (straight from GitHub) always wins. */
   setData(data) {
     adminOwnsData = true;
+    adminLoading = false;
     setData(data);
   },
   render,
@@ -1100,7 +1191,16 @@ function adminStartup() {
   let resume = false;
   try { resume = Boolean(sessionStorage.getItem(ADMIN_SESSION_KEY)); } catch (e) { /* storage blocked */ }
   if (resume || /[#&]psg-auth/.test(location.hash)) {
-    loadAdmin().then(m => m.resume(api)).catch(e => console.error('Calendar: admin mode failed to load.', e));
+    adminLoading = true;
+    loadAdmin().then(m => m.resume(api))
+      .catch(e => console.error('Calendar: admin mode failed to load.', e))
+      .finally(() => {
+        if (adminLoading) {
+          adminLoading = false;
+          resolveEventLink();
+          render();
+        }
+      });
   }
 }
 

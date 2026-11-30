@@ -60,6 +60,26 @@ export function icon(name, cls = 'cal-ico') {
   return svg;
 }
 
+/* Very long unbroken text (like "aaaaaaaaaaaaaaaaaaaaaaaaaaaa") would push the
+   layout sideways. This hides soft hyphens inside long words, so the browser
+   can wrap them and shows a "-" where it does. Web and email addresses are
+   left alone, since a hidden hyphen there would end up in anything copied;
+   CSS (overflow-wrap) still lets them wrap. */
+const SOFT_HYPHEN = '\u00AD';
+
+export function breakable(text, longest = 18, every = 8) {
+  return String(text).replace(/\S+/g, word => {
+    const chars = [...word];
+    if (chars.length <= longest || /:\/\/|^www\.|@/i.test(word)) return word;
+    let out = '';
+    chars.forEach((ch, i) => {
+      out += ch;
+      if ((i + 1) % every === 0 && i < chars.length - 1) out += SOFT_HYPHEN;
+    });
+    return out;
+  });
+}
+
 /* Joins nodes with a separator: [a, b, c] -> a · b · c */
 export function joinNodes(nodes, separator) {
   const out = [];

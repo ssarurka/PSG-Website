@@ -252,8 +252,8 @@
   color: #6a6454;
 }
 
-/* Rows like a shop's category menu: label on the left, round button on the right */
-.cal-radio {
+/* Rows like a shop's category menu: label on the left, checkbox on the right */
+.cal-option {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -264,20 +264,20 @@
   cursor: pointer;
 }
 
-.cal-radio:hover {
+.cal-option:hover {
   background: #f7f1e4;
 }
 
-.cal-radio.is-checked {
+.cal-option.is-checked {
   font-weight: 700;
   background: #efe6d3;
 }
 
-.cal-radio-text {
+.cal-option-text {
   flex: 1;
 }
 
-.cal-radio input {
+.cal-option input {
   width: 20px;
   height: 20px;
   margin: 0;
@@ -285,7 +285,7 @@
   flex: none;
 }
 
-.cal-sub .cal-radio {
+.cal-sub .cal-option {
   padding-left: 34px;
   font-size: 15px;
 }
@@ -1621,4 +1621,46 @@
   .cal-field-pair {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+
+/* ---------- consistency fixes ---------- */
+
+/* Buttons on the calendar page highlight on hover, like the calendar's
+   other buttons, instead of jumping up (the site-wide .btn style). */
+.cal-page .btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.cal-page .btn.gold:hover {
+  background: #e3d3b0;
+  border-color: #e3d3b0;
+  box-shadow: 0 0 0 3px rgba(207, 185, 145, .45);
+}
+
+.cal-page .btn:not(.gold):not(.ghost):not(.dark):hover {
+  background: var(--deep);
+  border-color: var(--deep);
+}
+
+/* Very long words wrap instead of widening the page. breakable() in
+   dom.js adds hyphens where they wrap; this is the fallback. */
+.cal-event,
+.cal-block,
+.cal-up-btn,
+.cal-up-detail,
+.cal-week-item,
+.home-event,
+.cal-dialog h2,
+.cal-panel-title,
+.cal-adminbar,
+.cal-message {
+  overflow-wrap: anywhere;
+}
+
+.cal-up-main,
+.cal-up-where,
+.cal-ev-title > * {
+  min-width: 0;
 }

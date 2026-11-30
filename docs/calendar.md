@@ -11,7 +11,7 @@ The calendar page (`calendar.html`) lists every PSG meeting and event that's ope
 
 ### What belongs on the calendar
 
-- **Yes:** meetings the governing documents open to the public (Senate meetings and Senate committee meetings), and any PSG event advertised to students.
+- **Yes:** meetings the governing documents open to the public (Senate meetings and Senate committee meetings), Cabinet office hours, and any PSG event advertised to students.
 - **No:** Supreme Court meetings, or anything else that isn't open to the public.
 - **Everything you save is public.** GitHub also keeps every past version, so private details can't be fully erased later. If you're unsure whether something is public, leave it off and ask.
 

@@ -61,6 +61,14 @@ export const CATEGORIES = [
     short: 'P',
     color: '#0e0d0b',
     text: '#CFB991'
+  },
+  {
+    // Open to all students (announced on PSG's Instagram).
+    id: 'cabinet-office-hours',
+    name: 'Cabinet office hours',
+    short: 'C',
+    color: '#8E6F3E',
+    text: '#ffffff'
   }
 ];
 
