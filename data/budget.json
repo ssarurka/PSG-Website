@@ -1,0 +1,886 @@
+{
+ "fiscalYear": "2026-2027",
+ "generatedAt": "2026-11-30T21:08:49Z",
+ "funds": [
+  {
+   "name": "University Appropriation",
+   "amount": 98529.0
+  },
+  {
+   "name": "President's Allocation",
+   "amount": 12000.0
+  }
+ ],
+ "total": {
+  "budgeted": 110529.0,
+  "used": 21597.12,
+  "remaining": 88931.88
+ },
+ "sections": [
+  {
+   "name": "Operations",
+   "budgeted": 8000.0,
+   "used": 4094.39,
+   "remaining": 3905.61,
+   "subcategories": [
+    {
+     "name": "Office Supplies/Printing",
+     "budgeted": 500.0,
+     "used": 0.0,
+     "remaining": 500.0,
+     "expenses": []
+    },
+    {
+     "name": "Meeting Space & A/V",
+     "budgeted": 1000.0,
+     "used": 0.0,
+     "remaining": 1000.0,
+     "expenses": []
+    },
+    {
+     "name": "Apparel",
+     "budgeted": 5000.0,
+     "used": 3795.0,
+     "remaining": 1205.0,
+     "expenses": [
+      {
+       "item": "BOD Shirts",
+       "reason": "Apparel",
+       "vendor": "Freckles",
+       "date": "2026-10-08",
+       "amount": 1276.66,
+       "event": "",
+       "eventDate": null
+      },
+      {
+       "item": "Green Week Shirts",
+       "reason": "Green Week",
+       "vendor": "Freckles",
+       "date": "2026-10-20",
+       "amount": 492.5,
+       "event": "Green Week Shirts",
+       "eventDate": "2026-10-21"
+      },
+      {
+       "item": "Court Polo + Art Fee",
+       "reason": "Apparel",
+       "vendor": "Freckles",
+       "date": "2026-10-24",
+       "amount": 654.0,
+       "event": "",
+       "eventDate": null
+      },
+      {
+       "item": "Senate Shirts",
+       "reason": "Apparel",
+       "vendor": "Freckles",
+       "date": "2026-10-25",
+       "amount": 779.84,
+       "event": "",
+       "eventDate": null
+      },
+      {
+       "item": "Cabinet Quarterzips",
+       "reason": "Apparel",
+       "vendor": "Freckles",
+       "date": "2026-10-26",
+       "amount": 592.0,
+       "event": "",
+       "eventDate": null
+      }
+     ]
+    },
+    {
+     "name": "Misc. Operations",
+     "budgeted": 1500.0,
+     "used": 299.39,
+     "remaining": 1200.61,
+     "expenses": [
+      {
+       "item": "Capcut Subscription",
+       "reason": "Comms",
+       "vendor": "Capcut",
+       "date": "2026-10-10",
+       "amount": 179.99,
+       "event": "",
+       "eventDate": null
+      },
+      {
+       "item": "Canva Subscription",
+       "reason": "Comms",
+       "vendor": "Canva",
+       "date": "2026-10-11",
+       "amount": 119.4,
+       "event": "",
+       "eventDate": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cabinet",
+   "budgeted": 42529.0,
+   "used": 4129.8,
+   "remaining": 38399.2,
+   "subcategories": [
+    {
+     "name": "Discretionary",
+     "budgeted": 17029.0,
+     "used": 4129.8,
+     "remaining": 12899.2,
+     "expenses": [
+      {
+       "item": "Cricuit",
+       "reason": "Operational Tool",
+       "vendor": "Amazon",
+       "date": "2026-09-04",
+       "amount": 279.0,
+       "event": "",
+       "eventDate": null
+      },
+      {
+       "item": "Camera",
+       "reason": "Operations",
+       "vendor": "Amazon",
+       "date": "2026-09-14",
+       "amount": 1449.0,
+       "event": "",
+       "eventDate": null
+      },
+      {
+       "item": "Lockbox",
+       "reason": "Operations",
+       "vendor": "Amazon",
+       "date": "2026-09-14",
+       "amount": 84.72,
+       "event": "",
+       "eventDate": null
+      },
+      {
+       "item": "SD Card and Reader",
+       "reason": "Operations",
+       "vendor": "Amazon",
+       "date": "2026-09-16",
+       "amount": 69.98,
+       "event": "",
+       "eventDate": null
+      },
+      {
+       "item": "Camera Case",
+       "reason": "Operations",
+       "vendor": "Amazon",
+       "date": "2026-09-17",
+       "amount": 23.99,
+       "event": "",
+       "eventDate": null
+      },
+      {
+       "item": "Polly: Senate Voting",
+       "reason": "Operations",
+       "vendor": "Polly",
+       "date": "2026-09-22",
+       "amount": 174.0,
+       "event": "",
+       "eventDate": null
+      },
+      {
+       "item": "The Lorax",
+       "reason": "Green week Event",
+       "vendor": "Amazon Prime",
+       "date": "2026-10-22",
+       "amount": 16.04,
+       "event": "Lorax Movie Night",
+       "eventDate": "2026-10-22"
+      },
+      {
+       "item": "Pizza",
+       "reason": "Green week Event",
+       "vendor": "Dominoes",
+       "date": "2026-10-22",
+       "amount": 22.44,
+       "event": "Lorax Movie Night",
+       "eventDate": "2026-10-22"
+      },
+      {
+       "item": "Pop-Up Tent",
+       "reason": "Tailgate",
+       "vendor": "Amazon",
+       "date": "2026-10-27",
+       "amount": 319.98,
+       "event": "PSG Tailgate",
+       "eventDate": "2026-11-07"
+      },
+      {
+       "item": "Hoco Golf Cart Supplies",
+       "reason": "Homecoming",
+       "vendor": "Amazon",
+       "date": "2026-10-27",
+       "amount": 71.96,
+       "event": "Homecoming",
+       "eventDate": "2026-11-07"
+      },
+      {
+       "item": "Hoco Golf Cart Supplies",
+       "reason": "Homecoming",
+       "vendor": "Amazon",
+       "date": "2026-10-27",
+       "amount": 85.5,
+       "event": "Homecoming",
+       "eventDate": "2026-11-07"
+      },
+      {
+       "item": "Tailgate Supplies",
+       "reason": "PSG Tailgate",
+       "vendor": "Walmart",
+       "date": "2026-11-07",
+       "amount": 209.05,
+       "event": "PSG tailgate",
+       "eventDate": "2026-11-07"
+      },
+      {
+       "item": "Chick-fil-A",
+       "reason": "PSG Tailgate",
+       "vendor": "CFA",
+       "date": "2026-11-07",
+       "amount": 583.15,
+       "event": "PSG Tailgate",
+       "eventDate": "2026-11-07"
+      },
+      {
+       "item": "Traveling Toms Coffee",
+       "reason": "PSG Tailgate",
+       "vendor": "Toms",
+       "date": "2026-11-07",
+       "amount": 670.9,
+       "event": "PSG Tailgate",
+       "eventDate": "2026-11-07"
+      },
+      {
+       "item": "Snacks",
+       "reason": "Cabinet Session",
+       "vendor": "Walmart",
+       "date": "2026-11-03",
+       "amount": 70.09,
+       "event": "",
+       "eventDate": "2026-11-03"
+      }
+     ]
+    },
+    {
+     "name": "President's Initiatives",
+     "budgeted": 7000.0,
+     "used": 0.0,
+     "remaining": 7000.0,
+     "expenses": []
+    },
+    {
+     "name": "Vice President's Initiatives",
+     "budgeted": 7000.0,
+     "used": 0.0,
+     "remaining": 7000.0,
+     "expenses": []
+    },
+    {
+     "name": "Elections Director",
+     "budgeted": 4500.0,
+     "used": 0.0,
+     "remaining": 4500.0,
+     "expenses": []
+    },
+    {
+     "name": "Stipends",
+     "budgeted": 7000.0,
+     "used": 0.0,
+     "remaining": 7000.0,
+     "expenses": []
+    }
+   ]
+  },
+  {
+   "name": "Board of Directors",
+   "budgeted": 28000.0,
+   "used": 4527.57,
+   "remaining": 23472.43,
+   "subcategories": [
+    {
+     "name": "Engagement",
+     "budgeted": 4000.0,
+     "used": 744.38,
+     "remaining": 3255.62,
+     "expenses": [
+      {
+       "item": "Stickers",
+       "reason": "BOD Event",
+       "vendor": "Amazon",
+       "date": "2026-10-06",
+       "amount": 22.67,
+       "event": "Sustainable Stickers",
+       "eventDate": "2026-10-21"
+      },
+      {
+       "item": "Halloween Items",
+       "reason": "BOD Event",
+       "vendor": "Amazon",
+       "date": "2026-10-22",
+       "amount": 276.47,
+       "event": "Halloween on the Lawn",
+       "eventDate": "2026-10-29"
+      },
+      {
+       "item": "Haloween Items pt. 2",
+       "reason": "BOD Event",
+       "vendor": "Walmart",
+       "date": "2026-10-18",
+       "amount": 376.25,
+       "event": "Halloween on the Lawn",
+       "eventDate": "2026-10-29"
+      },
+      {
+       "item": "Pumpkins",
+       "reason": "BOD Event",
+       "vendor": "Amazon",
+       "date": "2026-10-22",
+       "amount": 68.99,
+       "event": "Halloween on the Lawn",
+       "eventDate": "2026-10-29"
+      }
+     ]
+    },
+    {
+     "name": "Governmental Relations",
+     "budgeted": 3000.0,
+     "used": 454.33,
+     "remaining": 2545.67,
+     "expenses": [
+      {
+       "item": "Whipped Cream",
+       "reason": "BOD Event",
+       "vendor": "Walmart",
+       "date": "2026-10-04",
+       "amount": 55.3,
+       "event": "Pie-a-senator",
+       "eventDate": "2026-10-05"
+      },
+      {
+       "item": "Legos",
+       "reason": "BOD Event",
+       "vendor": "Amazon",
+       "date": "2026-10-22",
+       "amount": 190.66,
+       "event": "Political Jeopardy",
+       "eventDate": "2026-10-27"
+      },
+      {
+       "item": "Whipped cream, candy, tarp, paper plates, baby wipes",
+       "reason": "BOD Event",
+       "vendor": "Walmart",
+       "date": "2026-10-20",
+       "amount": 45.74,
+       "event": "Pie and policy",
+       "eventDate": "2026-10-21"
+      },
+      {
+       "item": "Canes",
+       "reason": "BOD Event",
+       "vendor": "Canes",
+       "date": "2026-10-27",
+       "amount": 162.63,
+       "event": "Political Jeopardy",
+       "eventDate": "2026-10-27"
+      }
+     ]
+    },
+    {
+     "name": "Communications",
+     "budgeted": 750.0,
+     "used": 0.0,
+     "remaining": 750.0,
+     "expenses": []
+    },
+    {
+     "name": "Diversity, Equity, & Inclusion",
+     "budgeted": 2000.0,
+     "used": 476.71,
+     "remaining": 1523.29,
+     "expenses": [
+      {
+       "item": "Career Closet Clothes",
+       "reason": "BOD Event",
+       "vendor": "Amazon",
+       "date": "2026-11-04",
+       "amount": 250.25,
+       "event": "Career Closet",
+       "eventDate": "2026-10-17"
+      },
+      {
+       "item": "Chocolate Puffs, Rice Crackers, Pea Crackers, Strawberry Puffs, Brown Sugar, Tapioca Pearls, Jasmine Tea, Pitchers, Pineapple, Coffee, Cinnamon, Honey, Ladle, Spoons, Straws, Cookies, Nutmeg, Catering Beverage Boxes, Green Tea Mochi, Cloves, Ginger, Matcha Powder, Pocky, Ramen Snacks, Roselle Tea, Strawberry Yogurt Drink, Red Label Tea, Parle-G Biscuits, Samosas, Chakri, Sweet Sakkar Para, Masala Para, Mathis, Kurkure Masala Munch",
+       "reason": "BOD Event",
+       "vendor": "Various",
+       "date": "2026-11-08",
+       "amount": 226.46,
+       "event": "Brew Around the World",
+       "eventDate": "2026-11-09"
+      }
+     ]
+    },
+    {
+     "name": "Sustainability",
+     "budgeted": 2750.0,
+     "used": 850.62,
+     "remaining": 1899.38,
+     "expenses": [
+      {
+       "item": "Snacks",
+       "reason": "Bod Event",
+       "vendor": "Target",
+       "date": "2026-10-08",
+       "amount": 29.12,
+       "event": "BOD 10/8",
+       "eventDate": "2026-10-08"
+      },
+      {
+       "item": "Mason jars",
+       "reason": "BOD Event",
+       "vendor": "Amazon",
+       "date": "2026-10-09",
+       "amount": 85.23,
+       "event": "Mason Jars",
+       "eventDate": "2026-10-16"
+      },
+      {
+       "item": "Plushies",
+       "reason": "Bod Event",
+       "vendor": "Amazon",
+       "date": "2026-10-15",
+       "amount": 37.98,
+       "event": "",
+       "eventDate": null
+      },
+      {
+       "item": "Panera Lemonade and Coffee",
+       "reason": "BOD Event",
+       "vendor": "Panera",
+       "date": "2026-10-16",
+       "amount": 165.96,
+       "event": "Mason Jars",
+       "eventDate": "2026-10-16"
+      },
+      {
+       "item": "Mason Jars and Stickers",
+       "reason": "BOD Event",
+       "vendor": "Walmart",
+       "date": "2026-10-16",
+       "amount": 167.88,
+       "event": "Mason Jars",
+       "eventDate": "2026-10-16"
+      },
+      {
+       "item": "Prizes",
+       "reason": "BOD event",
+       "vendor": "Walmart",
+       "date": "2026-10-21",
+       "amount": 87.67,
+       "event": "Lunch and Learn",
+       "eventDate": "2026-10-21"
+      },
+      {
+       "item": "Jimmy John's",
+       "reason": "BOD Event",
+       "vendor": "Jimmy John's",
+       "date": "2026-10-21",
+       "amount": 83.34,
+       "event": "Lunch and Learn",
+       "eventDate": "2026-10-21"
+      },
+      {
+       "item": "Birdhouses, Supplies",
+       "reason": "BOD Event",
+       "vendor": "Amazon",
+       "date": "2026-11-09",
+       "amount": 137.45,
+       "event": "Lunch and Learn",
+       "eventDate": "2026-11-18"
+      },
+      {
+       "item": "Rocks, Ribbon, Seed, Markers",
+       "reason": "BOD Event",
+       "vendor": "Amazon",
+       "date": "2026-11-06",
+       "amount": 55.99,
+       "event": "DIY Terrarium Jars",
+       "eventDate": "2026-11-12"
+      }
+     ]
+    },
+    {
+     "name": "Student Wellness",
+     "budgeted": 3000.0,
+     "used": 861.55,
+     "remaining": 2138.45,
+     "expenses": [
+      {
+       "item": "Ribbons and Pins",
+       "reason": "BOD Event",
+       "vendor": "Walmart/Hobby Lobby",
+       "date": "2026-09-26",
+       "amount": 19.82,
+       "event": "Cancer Awareness",
+       "eventDate": "2026-10-09"
+      },
+      {
+       "item": "Cups, cones, condoms, etc.",
+       "reason": "BOD Event",
+       "vendor": "Amazon",
+       "date": "2026-10-22",
+       "amount": 227.24,
+       "event": "Halloween on the Lawn",
+       "eventDate": "2026-10-29"
+      },
+      {
+       "item": "Flashlights and drink covers",
+       "reason": "BOD Event",
+       "vendor": "Amazon",
+       "date": "2026-10-27",
+       "amount": 229.1,
+       "event": "PSGXPUPD",
+       "eventDate": "2026-11-10"
+      },
+      {
+       "item": "Cookies, cupcakes, cider",
+       "reason": "BOD Event",
+       "vendor": "Walmart",
+       "date": "2026-10-29",
+       "amount": 48.17,
+       "event": "Halloween on the Lawn",
+       "eventDate": "2026-11-29"
+      },
+      {
+       "item": "Jimmy John's",
+       "reason": "BOD Event",
+       "vendor": "Jimmy John's",
+       "date": "2026-11-09",
+       "amount": 337.22,
+       "event": "PSGXPUPD",
+       "eventDate": "2026-11-09"
+      }
+     ]
+    },
+    {
+     "name": "Food",
+     "budgeted": 2000.0,
+     "used": 390.27,
+     "remaining": 1609.73,
+     "expenses": [
+      {
+       "item": "10/15 Dominoes",
+       "reason": "Pizza",
+       "vendor": "Dominoes",
+       "date": "2026-10-15",
+       "amount": 168.41,
+       "event": "BOD 10/15",
+       "eventDate": "2026-10-15"
+      },
+      {
+       "item": "10/29 Volunteer Pizza",
+       "reason": "Pizza",
+       "vendor": "Dominoes",
+       "date": "2026-10-29",
+       "amount": 157.18,
+       "event": "BOD Volunteers",
+       "eventDate": "2026-10-29"
+      },
+      {
+       "item": "11/5 Papa Johns",
+       "reason": "Pizza",
+       "vendor": "Papa Johns",
+       "date": "2026-11-05",
+       "amount": 64.68,
+       "event": "BOD 11/5",
+       "eventDate": "2026-11-05"
+      }
+     ]
+    },
+    {
+     "name": "BOD Project Discretionary/Misc.",
+     "budgeted": 6500.0,
+     "used": 749.71,
+     "remaining": 5750.29,
+     "expenses": [
+      {
+       "item": "Paint, Totes, Brushes",
+       "reason": "Sustainability Kickstarter",
+       "vendor": "Amazon",
+       "date": "2026-09-13",
+       "amount": 184.51,
+       "event": "BOD Meeting 9/17",
+       "eventDate": "2026-09-17"
+      },
+      {
+       "item": "Succulents",
+       "reason": "Field of Memories Collaboration",
+       "vendor": "Amazon",
+       "date": "2026-09-14",
+       "amount": 331.95,
+       "event": "Field of Memories",
+       "eventDate": "2026-09-21"
+      },
+      {
+       "item": "Slime Making Items",
+       "reason": "Enagagement Kickstarter",
+       "vendor": "Amazon",
+       "date": "2026-09-30",
+       "amount": 94.18,
+       "event": "BOD Meeting 10/22",
+       "eventDate": "2026-10-22"
+      },
+      {
+       "item": "Paint, Plates",
+       "reason": "Comms Kickstarter",
+       "vendor": "Amazon",
+       "date": "2026-10-22",
+       "amount": 57.1,
+       "event": "BOD meeting ?/?",
+       "eventDate": null
+      },
+      {
+       "item": "Plates, Plastic piping bags, cake decorating tips, plastic knives, sugar cookies, Pillsbury frosting, other frosting",
+       "reason": "SW Kickstarter",
+       "vendor": "Walmart",
+       "date": "2026-10-06",
+       "amount": 81.97,
+       "event": "BOD Meeting 10/8",
+       "eventDate": "2026-10-08"
+      }
+     ]
+    },
+    {
+     "name": "Indianapolis",
+     "budgeted": 4000.0,
+     "used": 0.0,
+     "remaining": 4000.0,
+     "expenses": []
+    }
+   ]
+  },
+  {
+   "name": "Student Senate",
+   "budgeted": 2500.0,
+   "used": 626.56,
+   "remaining": 1873.44,
+   "subcategories": [
+    {
+     "name": "Food",
+     "budgeted": 2000.0,
+     "used": 560.46,
+     "remaining": 1439.54,
+     "expenses": [
+      {
+       "item": "Jimmy Johns",
+       "reason": "Senate",
+       "vendor": "Jimmy Johns",
+       "date": "2026-08-26",
+       "amount": 168.61,
+       "event": "Senate 8/26",
+       "eventDate": "2026-08-26"
+      },
+      {
+       "item": "Papa Johns",
+       "reason": "Senate",
+       "vendor": "Papa Johns",
+       "date": "2026-09-09",
+       "amount": 67.35,
+       "event": "Senate 9/9",
+       "eventDate": "2026-09-09"
+      },
+      {
+       "item": "Papa Johns",
+       "reason": "Senate",
+       "vendor": "Papa Johns",
+       "date": "2026-09-23",
+       "amount": 77.99,
+       "event": "Senate 9/23",
+       "eventDate": "2026-09-23"
+      },
+      {
+       "item": "Papa Johns",
+       "reason": "Senate",
+       "vendor": "Papa Johns",
+       "date": "2026-10-07",
+       "amount": 85.93,
+       "event": "Senate 10/7",
+       "eventDate": "2026-10-07"
+      },
+      {
+       "item": "Papa Johns",
+       "reason": "Senate",
+       "vendor": "Papa Johns",
+       "date": "2026-11-04",
+       "amount": 80.69,
+       "event": "Senate 11/4",
+       "eventDate": "2026-11-04"
+      },
+      {
+       "item": "Papa Johns",
+       "reason": "Senate",
+       "vendor": "Papa Johns",
+       "date": "2026-11-18",
+       "amount": 79.89,
+       "event": "Senate 11/18",
+       "eventDate": "2026-11-18"
+      }
+     ]
+    },
+    {
+     "name": "Discretionary",
+     "budgeted": 500.0,
+     "used": 66.1,
+     "remaining": 433.9,
+     "expenses": [
+      {
+       "item": "Wylie Senator Event: Chips",
+       "reason": "Senator Event",
+       "vendor": "Walmart",
+       "date": "2026-09-03",
+       "amount": 26.05,
+       "event": "Pharmacy Nite",
+       "eventDate": "2026-09-04"
+      },
+      {
+       "item": "Bowling Lane",
+       "reason": "Senator Event",
+       "vendor": "Union Rack and Roll",
+       "date": "2026-11-10",
+       "amount": 40.05,
+       "event": "Bowling",
+       "eventDate": "2026-11-10"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Supreme Court",
+   "budgeted": 2500.0,
+   "used": 240.21,
+   "remaining": 2259.79,
+   "subcategories": [
+    {
+     "name": "Know Your Rights Week",
+     "budgeted": 1000.0,
+     "used": 0.0,
+     "remaining": 1000.0,
+     "expenses": []
+    },
+    {
+     "name": "Discretionary",
+     "budgeted": 1500.0,
+     "used": 240.21,
+     "remaining": 1259.79,
+     "expenses": [
+      {
+       "item": "Boomerangs Social",
+       "reason": "Social",
+       "vendor": "Boomerangs",
+       "date": "2026-10-30",
+       "amount": 240.21,
+       "event": "Court Social",
+       "eventDate": "2026-10-22"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Retreats & Conferences",
+   "budgeted": 14000.0,
+   "used": 5257.59,
+   "remaining": 8742.41,
+   "subcategories": [
+    {
+     "name": "Fall Retreat",
+     "budgeted": 5000.0,
+     "used": 322.83,
+     "remaining": 4677.17,
+     "expenses": [
+      {
+       "item": "Retreat Food/Supplies",
+       "reason": "BOD Food",
+       "vendor": "Sam's Club and Target",
+       "date": "2026-10-17",
+       "amount": 210.33,
+       "event": "PSG Grill & Chill",
+       "eventDate": "2026-10-18"
+      },
+      {
+       "item": "Space Reservation",
+       "reason": "Fall Retreat",
+       "vendor": "Co-Rec",
+       "date": "2026-10-18",
+       "amount": 112.5,
+       "event": "PSG Grill & Chill",
+       "eventDate": "2026-10-18"
+      }
+     ]
+    },
+    {
+     "name": "End of Semester Banquet",
+     "budgeted": 6000.0,
+     "used": 4934.76,
+     "remaining": 1065.24,
+     "expenses": [
+      {
+       "item": "Food/Venue",
+       "reason": "Banquet",
+       "vendor": "Union",
+       "date": null,
+       "amount": 4718.75,
+       "event": "Fall Banquet",
+       "eventDate": "2026-12-07"
+      },
+      {
+       "item": "Decorations",
+       "reason": "Banquet",
+       "vendor": "Amazon",
+       "date": "2026-11-20",
+       "amount": 216.01,
+       "event": "Fall Banquet",
+       "eventDate": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "name": "End of Year Banquet",
+     "budgeted": 3000.0,
+     "used": 0.0,
+     "remaining": 3000.0,
+     "expenses": []
+    }
+   ]
+  },
+  {
+   "name": "Small Grants",
+   "budgeted": 13000.0,
+   "used": 2721.0,
+   "remaining": 10279.0,
+   "subcategories": [],
+   "grants": [
+    {
+     "org": "Asian Student Union Board",
+     "date": "2026-10-30",
+     "amount": 985.0
+    },
+    {
+     "org": "Autonomous Robotics Club",
+     "date": "2026-10-30",
+     "amount": 1000.0
+    },
+    {
+     "org": "Chinese American Student Association",
+     "date": "2026-10-30",
+     "amount": 736.0
+    }
+   ]
+  }
+ ]
+}
