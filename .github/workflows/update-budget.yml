@@ -1,0 +1,91 @@
+# Keeps the website's budget page in sync with the Treasurer's Excel file.
+#
+# Every 30 minutes (and whenever someone presses "Run workflow" on the
+# Actions tab) this downloads the workbook from SharePoint, converts it to
+# data/budget.json (without payee names or payment details), and commits the
+# file only if a number actually changed. The site then redeploys itself.
+#
+# One-time setup: add a repository secret named BUDGET_XLSX_URL holding the
+# SharePoint "Anyone with the link can view" link. See BUDGET-SETUP.md.
+
+name: Update budget data
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-budget
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install openpyxl
+        run: pip install openpyxl==3.1.5
+
+      - name: Download the budget workbook from SharePoint
+        env:
+          BUDGET_XLSX_URL: ${{ secrets.BUDGET_XLSX_URL }}
+        run: |
+          if [ -z "$BUDGET_XLSX_URL" ]; then
+            echo "::error::Add the BUDGET_XLSX_URL secret first (see BUDGET-SETUP.md)."
+            exit 1
+          fi
+          # download=1 makes SharePoint send the file instead of the viewer page
+          case "$BUDGET_XLSX_URL" in
+            *\?*) URL="$BUDGET_XLSX_URL&download=1" ;;
+            *)    URL="$BUDGET_XLSX_URL?download=1" ;;
+          esac
+          curl --fail --silent --show-error --location -o "$RUNNER_TEMP/budget.xlsx" "$URL"
+          # A real .xlsx is a zip file and starts with "PK". Anything else is
+          # usually a Microsoft sign-in page, meaning the link isn't public.
+          if [ "$(head -c 2 "$RUNNER_TEMP/budget.xlsx")" != "PK" ]; then
+            echo "::error::SharePoint didn't return the Excel file. Make sure the link is set to 'Anyone with the link can view'."
+            exit 1
+          fi
+
+      - name: Convert to data/budget.json
+        run: python tools/budget_to_json.py "$RUNNER_TEMP/budget.xlsx" data/budget.json.new
+
+      - name: Commit if anything changed
+        id: commit
+        run: |
+          # Ignore the timestamp line when deciding whether anything changed,
+          # so we don't make a commit every 30 minutes.
+          strip() { grep -v '"generatedAt"' "$1" 2>/dev/null || true; }
+          if [ -f data/budget.json ] && [ "$(strip data/budget.json)" = "$(strip data/budget.json.new)" ]; then
+            echo "No budget changes."
+            rm data/budget.json.new
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          mv data/budget.json.new data/budget.json
+          git config user.name  "PSG budget bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/budget.json
+          git commit -m "Update budget data from Treasurer's workbook"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Commits made by this workflow don't always start a GitHub Pages
+      # rebuild on their own, so ask for one. Harmless if the site is hosted
+      # somewhere else (Netlify, Vercel...), which redeploy on push anyway.
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent
