@@ -102,39 +102,102 @@
 </div>
 </aside>
         <main id="main">
-            <section class="bills-hero">
-    <h1>Legislation</h1>
-    <p>Explore legislation passed by the Purdue Student Government.</p>
-</section>
+            <div class="bills-page">
 
-<section class="bills-container">
-    <div class="bills-header">
-        <div>
-            <h2>Passed Bills</h2>
-            <p>Browse and search legislation passed by PSG.</p>
+    <header class="bills-hero">
+        <h1>Legislation</h1>
+        <p>Explore bills and resolutions passed by Purdue Student Government.</p>
+    </header>
+
+    <section class="bills-browser">
+
+        <!-- Search and filters -->
+        <div class="bills-toolbar">
+            <div class="bills-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m16 16 4 4"></path>
+                </svg>
+                <input
+                    type="search"
+                    id="billSearch"
+                    placeholder="Search legislation by keyword..."
+                    aria-label="Search legislation"
+                >
+            </div>
+
+            <div class="bill-filters" aria-label="Filter by legislation type">
+                <button class="bill-filter active" type="button" data-type="All">
+                    All
+                </button>
+                <button class="bill-filter" type="button" data-type="Bill">
+                    Bills
+                </button>
+                <button class="bill-filter" type="button" data-type="Resolution">
+                    Resolutions
+                </button>
+            </div>
         </div>
 
-        <input
-            type="search"
-            id="billSearch"
-            placeholder="Search bills by name or description..."
-            aria-label="Search bills"
-        >
-    </div>
+        <div class="bills-results">
+            <!-- Left: legislation listings -->
+            <div class="bills-list-panel">
+                <div class="bills-list-heading">
+                    <h2>Passed Legislation</h2>
+                    <span id="billCount">Loading...</span>
+                </div>
 
-    <p id="billCount" class="bill-count"></p>
+                <div
+                    id="billList"
+                    class="bill-list"
+                    aria-live="polite"
+                >
+                    <p class="bill-message">Loading legislation...</p>
+                </div>
+            </div>
 
-    <div id="billList" class="bill-list">
-        <p>Loading bills...</p>
-    </div>
-</section>
-        </main>
-        <!-- Footer -->
-<!-- Check the links that are connected to old website -->
+            <!-- Right: selected PDF -->
+            <div class="bill-document-panel">
+                <div class="document-heading">
+                    <div>
+                        <span class="document-eyebrow">LEGISLATION DOCUMENT</span>
+                        <h2 id="pdfTitle">Select a bill to view</h2>
+                    </div>
+
+                    <a
+                        id="pdfOpenLink"
+                        class="pdf-open-link"
+                        href="#"
+                        target="_blank"
+                        rel="noopener"
+                        hidden
+                    >
+                        Open PDF <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+                <div class="pdf-viewer" id="pdfViewer">
+                    <div class="pdf-empty">
+                        <div class="pdf-empty-icon">PDF</div>
+                        <h3>No document selected</h3>
+                        <p>Select a bill or resolution from the list to view its PDF here.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="bills.js" defer></script>
 </main><footer><div class="wrap"><div class="foot">
 <div><img src="img/purdue_logo.png" alt="Purdue Student Government"></div>
 <div><h4>Explore</h4><ul><li><a href="executive.html">Executive</a></li><li><a href="board.html">Board of Directors</a></li><li><a href="senate.html">Senate</a></li><li><a href="court.html">Supreme Court</a></li><li><a href="resources.html">Resources</a></li></ul></div>
 <div><h4>Find us</h4><p><strong>Krach Leadership Center<br>Room 270</strong></p><p style="margin-top:10px"><a href="https://purduesg.org/contact-us">Email us</a><br><a href="tel:+17654947194">765.494.7194</a></p></div>
 <div><h4>Follow us</h4><div class="social"><a href="https://www.instagram.com/purduestudentgovernment" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.3 6a1.1 1.1 0 1 1-1.1 1.1A1.1 1.1 0 0 1 17.3 6z"/></svg></a><a href="https://www.linkedin.com/company/purduestudentgovernment" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.84-2 3.8-2 4.06 0 4.8 2.6 4.8 6.1V21h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V21h-4z"/></svg></a></div></div>
 </div><div class="copy"><span>&copy; Purdue Student Government</span><span>Boiler Up!</span></div></div></footer>
-<script src="script.js"></script></body></html>
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+</body></html>
