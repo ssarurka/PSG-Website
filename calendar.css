@@ -1,0 +1,526 @@
+.calendar-page {
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 54px clamp(18px, 5vw, 72px) 24px;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   2. CALENDAR HERO
+   ========================================================================== */
+
+.calendar-hero {
+    max-width: 850px;
+    margin: 0 auto 34px;
+    text-align: center;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: var(--old);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.calendar-hero h1 {
+    margin: 0;
+    font: 600 clamp(2.5rem, 5vw, 4rem)/1.05 var(--display);
+}
+
+.calendar-hero > p:last-child {
+    max-width: 680px;
+    margin: 14px auto;
+    color: #625d53;
+    line-height: 1.7;
+}
+
+/* ==========================================================================
+   3. CALENDAR SHELL
+   ========================================================================== */
+
+.calendar-shell {
+    overflow: hidden;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0 !important;
+    background: #fffdf8;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+/* If the calendar shell is an HTML section, override global section padding */
+section.calendar-shell {
+    padding: 0 !important;
+}
+
+/* ==========================================================================
+   4. CALENDAR TOOLBAR
+   ========================================================================== */
+
+.calendar-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin: 0;
+    padding: 25px 28px 18px;
+}
+
+.calendar-toolbar h2 {
+    margin: 0;
+    font: 600 30px var(--display);
+}
+
+.month-controls {
+    display: flex;
+    gap: 8px;
+}
+
+/* ==========================================================================
+   5. BUTTONS
+   ========================================================================== */
+
+.outline-button,
+.icon-button,
+.filter-chip {
+    cursor: pointer;
+    font: 600 14px var(--body);
+}
+
+.outline-button,
+.icon-button {
+    min-height: 40px;
+    border: 1px solid var(--line);
+    background: #fffdf8;
+    border-radius: 9px;
+}
+
+.outline-button {
+    padding: 0 14px;
+}
+
+.icon-button {
+    width: 40px;
+    font-size: 25px;
+}
+
+/* ==========================================================================
+   6. FILTER ROW
+   ========================================================================== */
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 28px 20px;
+}
+
+.filter-chip {
+    padding: 8px 14px;
+    color: #514b40;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+}
+
+.filter-chip.active {
+    color: white;
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
+/* ==========================================================================
+   7. CALENDAR LAYOUT
+   ========================================================================== */
+
+.calendar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, .85fr);
+    height: auto;
+    min-height: 0;
+    border-top: 1px solid var(--line);
+}
+
+/* ==========================================================================
+   8. MONTH PANEL
+   ========================================================================== */
+
+.month-panel {
+    min-width: 0;
+    min-height: 0;
+    padding: 22px 24px 18px;
+}
+
+.weekday-row,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.weekday-row {
+    margin-bottom: 8px;
+}
+
+.weekday-row span {
+    text-align: center;
+    color: #827968;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   9. CALENDAR DAY CELLS
+   ========================================================================== */
+
+.day-cell {
+    min-width: 0;
+    min-height: 86px;
+    padding: 9px 7px;
+    text-align: left;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: #fffdf8;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.day-cell:hover {
+    background: var(--cream);
+    border-color: var(--line);
+}
+
+.day-cell.outside {
+    color: #b7b0a3;
+    background: #fbf9f4;
+}
+
+.day-cell.today .day-number {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    color: white;
+    background: var(--deep);
+    border-radius: 50%;
+}
+
+.day-cell.selected {
+    border-color: var(--old);
+    background: #f7f0e3;
+}
+
+.day-number {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   10. EVENT INDICATORS
+   ========================================================================== */
+
+.day-dots {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.event-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--old);
+}
+
+.event-dot.bod {
+    background: #373f57;
+}
+
+.event-dot.committees {
+    background: #71816a;
+}
+
+.event-dot.general {
+    background: #b77b42;
+}
+
+.day-event-label {
+    display: block;
+    overflow: hidden;
+    margin-top: 5px;
+    color: #625d53;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.calendar-note {
+    min-height: 20px;
+    color: #827968;
+    font-size: 12px;
+}
+
+/* ==========================================================================
+   11. AGENDA PANEL
+   ========================================================================== */
+
+.agenda-panel {
+    min-height: 0;
+    padding: 23px 22px;
+    border-left: 1px solid var(--line);
+    background: #faf7f0;
+}
+
+.agenda-panel h3 {
+    margin: 0 0 15px;
+    font: 600 23px var(--display);
+}
+
+.agenda-list {
+    display: grid;
+    gap: 10px;
+}
+
+/* ==========================================================================
+   12. AGENDA EVENT CARDS
+   ========================================================================== */
+
+.agenda-item {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fffdf8;
+    cursor: pointer;
+}
+
+.agenda-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    border-radius: 9px;
+    background: var(--sand);
+    color: var(--deep);
+}
+
+.agenda-date strong {
+    font: 600 24px var(--display);
+}
+
+.agenda-date span {
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.agenda-copy {
+    align-self: center;
+    min-width: 0;
+}
+
+.agenda-copy strong {
+    display: block;
+    font: 600 16px var(--display);
+}
+
+.agenda-copy span {
+    display: block;
+    margin-top: 4px;
+    color: #777064;
+    font-size: 12px;
+}
+
+.category-label {
+    width: fit-content;
+    padding: 3px 7px;
+    color: var(--deep) !important;
+    background: var(--sand);
+    border-radius: 4px;
+    font-size: 10px !important;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   13. EMPTY STATE
+   ========================================================================== */
+
+.empty-state {
+    padding: 18px;
+    color: #777064;
+    text-align: center;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+}
+
+/* ==========================================================================
+   14. CALENDAR FOOTER NOTE
+   ========================================================================== */
+
+.calendar-footer {
+    margin: 0;
+    padding: 18px 0 12px;
+    text-align: center;
+    color: #8b8375;
+    font-size: 12px;
+}
+
+/* ==========================================================================
+   15. EVENT DIALOG
+   ========================================================================== */
+
+.event-dialog {
+    position: relative;
+    width: min(92vw, 480px);
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    color: var(--ink);
+    background: #fffdf8;
+}
+
+.event-dialog::backdrop {
+    background: rgba(14, 13, 11, .55);
+}
+
+.dialog-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    border: 0;
+    background: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.event-dialog h2 {
+    font: 600 28px var(--display);
+}
+
+.dialog-meta {
+    color: #625d53;
+    font-size: 14px;
+}
+
+.dialog-description {
+    margin: 18px 0;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.gold-button {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: #17140f;
+    background: var(--gold);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   16. SIDEBAR AND PAGE ALIGNMENT
+   The main styles.css already handles sidebar spacing through body padding.
+   Do not add another margin-left to the calendar or footer.
+   ========================================================================== */
+
+.calendar-page {
+    margin-left: 0;
+    box-sizing: border-box;
+}
+
+body > footer {
+    margin-left: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   17. TABLET RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 900px) {
+
+    .calendar-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .agenda-panel {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+    }
+
+}
+
+/* ==========================================================================
+   18. MOBILE RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 600px) {
+
+    .calendar-page {
+        width: 100%;
+        margin-left: 0;
+        padding: 30px 12px 20px;
+    }
+
+    .calendar-toolbar {
+        padding: 20px 14px;
+    }
+
+    .calendar-toolbar h2 {
+        font-size: 25px;
+    }
+
+    .filter-row {
+        padding: 0 14px 16px;
+    }
+
+    .filter-chip {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    .month-panel {
+        padding: 14px 7px;
+    }
+
+    .weekday-row,
+    .calendar-grid {
+        gap: 2px;
+    }
+
+    .day-cell {
+        min-height: 58px;
+        padding: 5px 3px;
+    }
+
+    .day-event-label {
+        display: none;
+    }
+
+    .agenda-panel {
+        padding: 18px 14px;
+    }
+
+    .calendar-footer {
+        padding-top: 14px;
+    }
+
+    body > footer {
+        margin-left: 0;
+        width: 100%;
+    }
+}
