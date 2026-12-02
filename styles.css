@@ -21,6 +21,8 @@
   16. Responsive (tablet and mobile)
   17. Reduced motion
   18. Budget page
+  19. Governing Documents Page
+
    ========================================================================== */
 
 
@@ -416,6 +418,7 @@ html.sb-collapsed .sb-collapse .sb-ico {
 /* ---- collapsed icon rail (desktop) ---- */
 /* Gradient sidebar (desktop only) */
 @media (min-width: 981px) {
+<<<<<<< Updated upstream
   /* Expanded: solid black on the left, fading to see-through on the right */
   .sidebar {
     background: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, .35) 100%);
@@ -437,44 +440,27 @@ html.sb-collapsed .sb-collapse .sb-ico {
 
   html:not(.sb-collapsed) .sidebar {
     box-shadow: 0 0 60px rgba(0, 0, 0, .35);
+=======
+  .sidebar {
+    background: linear-gradient(to right, rgba(14, 13, 11, .35), rgba(14, 13, 11, .95));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+>>>>>>> Stashed changes
   }
 
-  html.sb-collapsed .sb-logo .wide {
-    display: none;
+  html:not(.sb-collapsed) .sidebar {
+    box-shadow: 0 0 60px rgba(0, 0, 0, .35);
   }
+<<<<<<< Updated upstream
 
-  html.sb-collapsed .sb-logo .mark {
-    display: block;
-  }
-
-  /* Labels stay readable by screen readers but are hidden visually */
-  html.sb-collapsed .sb-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
-  html.sb-collapsed .sb-caret,
-  html.sb-collapsed .sb-chev,
-  html.sb-collapsed .sb-sub,
-  html.sb-collapsed .sb-ext {
-    display: none;
-  }
-
-  html.sb-collapsed .sb-link {
-    justify-content: center;
-    padding: 10px 0;
-  }
-
-  html.sb-collapsed .sb-scroll,
-  html.sb-collapsed .sb-foot {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-
+=======
+  html.sb-collapsed .sidebar {
+    background: #000 !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    }
+}
+>>>>>>> Stashed changes
 
 /* ---- mid-size screens: keep room for the rail only; expanded sidebar floats ---- */
 @media (min-width: 981px) and (max-width: 1279px) {
@@ -2885,6 +2871,149 @@ footer {
 
 .bud-more { margin-top: 20px; text-align: center; }
 
+/* ==========================================================================
+   21. GOVERNING DOCUMENTS PAGE (governing.html)
+   ========================================================================== */
+
+/* "Constitution > Bylaws" strip */
+.gov-order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  list-style: none;
+  counter-reset: gov;
+}
+
+.gov-order li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  counter-increment: gov;
+}
+
+.gov-order li span {
+  padding: 8px 18px;
+  color: var(--gold);
+  background: var(--ink);
+  border-radius: 999px;
+}
+
+.gov-order li + li::before {
+  content: "\203A";              /* › */
+  font-size: 26px;
+  line-height: 1;
+  color: var(--old);
+}
+
+.gov-order-note {
+  margin-top: 12px;
+  font-size: 16px;
+  color: #4a463d;
+}
+
+/* The document cards */
+.gov-docs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 960px;
+  margin-top: 36px;
+}
+
+.gov-doc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 36px 30px 30px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.gov-doc:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.gov-doc::before {               /* accent bar, matches the site's cards */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--old);
+  border-radius: var(--r-card) var(--r-card) 0 0;
+}
+
+.gov-num {
+  padding-bottom: 12px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: .18em;
+  color: var(--old);
+  border-bottom: 1px solid var(--line);
+}
+
+.team-block .gov-doc h2 {
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.gov-doc h2 em {
+  display: block;
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--old);
+}
+
+.gov-doc p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4a463d;
+}
+
+.gov-date {
+  margin-top: auto;              /* pushes date + buttons to the bottom so all cards line up */
+  font-size: 14px !important;
+  color: #6a6454 !important;
+}
+
+.gov-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.gov-dl {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--old);
+}
+
+/* Shown instead of the buttons until the PDF is uploaded */
+.gov-soon {
+  display: inline-block;
+  padding: 10px 20px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #6a6454;
+  background: var(--sand);
+  border: 1px dashed #d6c7a5;
+  border-radius: 999px;
+}
+
+@media (max-width: 980px) {
+  .gov-docs { grid-template-columns: 1fr; max-width: none; }
+}
 
 /* ==========================================================================
    BOARD OF DIRECTORS: committee blocks (board.html)
