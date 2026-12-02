@@ -1,5 +1,3 @@
-const SHEET_CSV_URL = "YOUR_PUBLISHED_CSV_URL";
-
 const billList = document.getElementById("billList");
 const billSearch = document.getElementById("billSearch");
 const billCount = document.getElementById("billCount");
@@ -11,39 +9,33 @@ let bills = [];
 let selectedBill = null;
 let activeType = "All";
 
-// Load the spreadsheet
-Papa.parse(SHEET_CSV_URL, {
-    download: true,
-    header: true,
-    skipEmptyLines: true,
-
-    complete: function(results) {
-        bills = results.data
-            .map(bill => ({
-                name: (bill["Legislation Name"] || "").trim(),
-                date: (bill["Date Passed"] || "").trim(),
-                description: (bill["Description"] || "").trim(),
-                type: (bill["Type"] || "").trim(),
-                pdf: (bill["Link"] || "").trim()
-            }))
-            .filter(bill => bill.name && bill.date)
-            .sort((a, b) => b.date.localeCompare(a.date));
+// Load legislation from the automatically generated JSON file
+fetch("data/legislation.json?v=" + Date.now(), {
+    cache: "no-store"
+})
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Could not load legislation data.");
+        }
+        return response.json();
+    })
+    .then(data => {
+        bills = data.bills
+            .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 
         displayBills();
 
         if (bills.length === 0) {
             billList.textContent = "No legislation has been added yet.";
         }
-    },
-
-    error: function(error) {
+    })
+    .catch(error => {
         billList.textContent =
             "Unable to load legislation. Please try again later.";
 
         billCount.textContent = "Error loading bills";
-        console.error("Spreadsheet error:", error);
-    }
-});
+        console.error("Legislation loading error:", error);
+    });
 
 // Format dates for display
 function formatDate(dateString) {

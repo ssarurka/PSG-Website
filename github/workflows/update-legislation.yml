@@ -1,0 +1,84 @@
+# Keeps the website's legislation page in sync with the
+# Purdue Student Government legislation Excel workbook.
+
+name: Update legislation data
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-legislation
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install openpyxl
+        run: pip install openpyxl==3.1.5
+
+      - name: Download legislation workbook from SharePoint
+        env:
+          LEGISLATION_XLSX_URL: ${{ secrets.LEGISLATION_XLSX_URL }}
+        run: |
+          if [ -z "$LEGISLATION_XLSX_URL" ]; then
+            echo "::error::Add the LEGISLATION_XLSX_URL repository secret first."
+            exit 1
+          fi
+
+          case "$LEGISLATION_XLSX_URL" in
+            *\?*) URL="$LEGISLATION_XLSX_URL&download=1" ;;
+            *)    URL="$LEGISLATION_XLSX_URL?download=1" ;;
+          esac
+
+          curl --fail --silent --show-error --location \
+            -o "$RUNNER_TEMP/legislation.xlsx" "$URL"
+
+          if [ "$(head -c 2 "$RUNNER_TEMP/legislation.xlsx")" != "PK" ]; then
+            echo "::error::SharePoint did not return an Excel workbook. Check that the link allows anyone with the link to view."
+            exit 1
+          fi
+
+      - name: Convert workbook to JSON
+        run: |
+          python tools/legislation_to_json.py \
+            "$RUNNER_TEMP/legislation.xlsx" \
+            data/legislation.json.new
+
+      - name: Commit if legislation changed
+        id: commit
+        run: |
+          strip() {
+            grep -v '"generatedAt"' "$1" 2>/dev/null || true
+          }
+
+          if [ -f data/legislation.json ] && \
+             [ "$(strip data/legislation.json)" = "$(strip data/legislation.json.new)" ]; then
+            echo "No legislation changes."
+            rm data/legislation.json.new
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          mv data/legislation.json.new data/legislation.json
+
+          git config user.name "PSG legislation bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/legislation.json
+          git commit -m "Update legislation data from SharePoint workbook"
+          git push
+
+          echo "changed=true" >> "$GITHUB_OUTPUT"
