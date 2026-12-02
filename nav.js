@@ -100,6 +100,21 @@
      script.js finds the menu when it runs later. */
   document.currentScript.insertAdjacentHTML('beforebegin', html);
 
+  /* Phones: the sidebar is hidden and opens from the "Menu" button bar.
+     If a page forgot that bar, add it here so the menu always works.
+     Pages that already have <header class="topbar"> are left alone. */
+  if (!document.getElementById('burger')) {
+    document.currentScript.insertAdjacentHTML('beforebegin',
+      '<header class="topbar">' +
+        '<a class="topbar-logo" href="index.html" aria-label="Purdue Student Government home"><img src="img/circle logo (2).png" alt="Purdue Student Government" width="44" height="44"></a>' +
+        '<button class="menu-btn" id="burger" type="button" aria-expanded="false" aria-controls="sidebar">Menu</button>' +
+      '</header>');
+  }
+  if (!document.getElementById('sbScrim')) {
+    document.currentScript.insertAdjacentHTML('beforebegin',
+      '<div class="sb-scrim" id="sbScrim" aria-hidden="true"></div>');
+  }
+
   /* Highlight the current page.
      Works for "board.html", "/board" (Vercel clean URLs) and "/" (home). */
   var page = location.pathname.split('/').pop() || 'index.html';
