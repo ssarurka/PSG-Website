@@ -2110,3 +2110,177 @@ html{
 }
 
 .bud-more { margin-top: 20px; text-align: center; }
+
+
+/* ==========================================================================
+   BOARD OF DIRECTORS: committee blocks (board.html)
+   Top row:    group photo (never cropped) beside the name + description.
+   Bottom row: the Executive Directors, side by side across the block.
+   Photos switch sides on every other committee.
+   ========================================================================== */
+.bod-list {
+  display: grid;
+  gap: 24px;
+  padding-top: 32px;
+}
+
+.bod-committee {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "photo body"
+    "team  team";
+  align-items: center;
+  column-gap: 32px;
+  padding: 24px;                    /* overrides the site-wide section padding */
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 24px;
+}
+
+/* every other committee: photo on the right */
+.bod-committee:nth-child(even) {
+  grid-template-areas:
+    "body  photo"
+    "team  team";
+}
+
+/* Group photo keeps its own shape, so nobody gets cut out */
+.bod-photo { grid-area: photo; }
+
+.bod-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.bod-body {
+  grid-area: body;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bod-body h2 {
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.bod-desc {
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: #4a463d;
+}
+
+/* Executive Directors row */
+.bod-team {
+  grid-area: team;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.bod-team-title {
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--old);
+}
+
+/* Director cards: large photo beside name, role and major.
+   Two per row on laptops; one per row on narrow screens. */
+.bod-directors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+.bod-director {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+/* a committee with just one director: keep the card the same size as the others */
+.bod-director:only-child { max-width: calc(50% - 8px); }
+
+.bod-director:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.bod-director img {
+  flex: none;
+  width: 160px;
+  height: 200px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.bod-director div { min-width: 0; }
+
+.bod-director h4 {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.bod-role {
+  margin-top: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--old);
+}
+
+.bod-major {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #625d53;
+}
+
+/* Tablets: photo on top, then text, then directors */
+@media (max-width: 980px) {
+  .bod-committee,
+  .bod-committee:nth-child(even) {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "photo"
+      "body"
+      "team";
+    row-gap: 18px;
+  }
+  .bod-team { margin-top: 4px; }
+}
+
+@media (max-width: 760px) {
+  .bod-director:only-child { max-width: none; }
+}
+
+/* Phones: smaller director photos so name and major still fit beside them */
+@media (max-width: 560px) {
+  .bod-committee { padding: 16px; }
+  .bod-director { gap: 14px; }
+  .bod-director img { width: 104px; height: 130px; }
+  .bod-director h4 { font-size: 19px; }
+}
