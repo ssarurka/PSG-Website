@@ -69,7 +69,6 @@
                 <li><a class="sb-link" href="bills.html"><span class="sb-label">Bills</span></a></li>
                 <li><a class="sb-link" href="budget.html"><span class="sb-label">Budget</span></a></li>
                 <li><a class="sb-link" href="governing.html"><span class="sb-label">Governing Documents</span></a></li>
-                <li><a class="sb-link" href="https://purduesg.org/meetings"><span class="sb-label">Meeting Minutes</span>${EXT}</a></li>
               </ul></div>
             </li>
             <li class="sb-group">

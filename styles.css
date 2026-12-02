@@ -470,14 +470,11 @@ html.sb-collapsed .sb-collapse .sb-ico {
 }
 
 
-/* ---- mid-size screens: keep room for the rail only; expanded sidebar floats ---- */
-@media (min-width: 981px) and (max-width: 1279px) {
+/* ---- desktop: leave room for the slim icon rail only;
+        the expanded sidebar floats over the page with its gradient ---- */
+@media (min-width: 981px) {
   body {
     padding-left: var(--sb-w-min);
-  }
-
-  html:not(.sb-collapsed) .sidebar {
-    box-shadow: 0 0 60px rgba(0, 0, 0, .35);
   }
 }
 
@@ -1778,13 +1775,6 @@ html{
     line-height: 1.5;
     margin: 0;
     text-align: center;
-}
-
-@media (min-width: 981px) {
-    body {
-        padding-left: var(--sb-cur);
-        transition: padding-left .28s ease;
-    }
 }
 
 /* Mobile: sidebar becomes an overlay menu */
