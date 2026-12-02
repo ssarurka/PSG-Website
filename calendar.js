@@ -7,7 +7,8 @@
      - Event category filters
      - Click a date to see its events
      - Click an event to open its details
-     - Add events to personal calendars (.ics)
+     - Add events to personal Outlook calendars
+     - Download events as .ics files
      - West Lafayette time zone
      - Primary source: data/calendar.json
      - Fallback source: /api/events
@@ -109,35 +110,37 @@
     /* ---------------- EVENT NORMALIZATION ---------------- */
 
     function getCategory(event) {
-    var category = String(event.category || '').trim().toLowerCase();
+        var category = String(event.category || '').trim().toLowerCase();
 
-    if (category.includes('senate')) return 'Senate';
-    if (category.includes('bod') || category.includes('board')) return 'BOD';
-    if (category.includes('supreme court')) return 'Supreme Court';
-    if (category.includes('office hours') || category === 'general') {
+        if (category.includes('senate')) return 'Senate';
+        if (category.includes('bod') || category.includes('board')) return 'BOD';
+        if (category.includes('supreme court')) return 'Supreme Court';
+
+        if (category.includes('office hours') || category === 'general') {
+            return 'Office Hours';
+        }
+
+        if (category.includes('committee')) return 'Supreme Court';
+
+        var text = (
+            (event.title || event.subject || '') + ' ' +
+            (event.categories || []).join(' ')
+        ).toLowerCase();
+
+        if (text.includes('senate')) return 'Senate';
+
+        if (
+            text.includes('board of directors') ||
+            text.includes('bod')
+        ) {
+            return 'BOD';
+        }
+
+        if (text.includes('supreme court')) return 'Supreme Court';
+        if (text.includes('office hours')) return 'Office Hours';
+
         return 'Office Hours';
     }
-    if (category.includes('committee')) return 'Supreme Court';
-
-    var text = (
-        (event.title || event.subject || '') + ' ' +
-        (event.categories || []).join(' ')
-    ).toLowerCase();
-
-    if (text.includes('senate')) return 'Senate';
-
-    if (
-        text.includes('board of directors') ||
-        text.includes('bod')
-    ) {
-        return 'BOD';
-    }
-
-    if (text.includes('supreme court')) return 'Supreme Court';
-    if (text.includes('office hours')) return 'Office Hours';
-
-    return 'Office Hours';
-}
 
     function normalizeEvent(event) {
         var title = event.title || event.subject || '';
@@ -510,6 +513,41 @@
     }
 
 
+    /* ---------------- OUTLOOK CALENDAR LINK ---------------- */
+
+    function buildOutlookUrl(event) {
+        var startDate;
+        var endDate;
+
+        if (event.allDay) {
+            startDate = event.start;
+            endDate = event.end || addDays(event.start, 1);
+        } else {
+            startDate = event._start.toISOString();
+
+            endDate = (
+                event._end ||
+                new Date(event._start.getTime() + 3600000)
+            ).toISOString();
+        }
+
+        var params = new URLSearchParams();
+
+        params.set('path', '/calendar/action/compose');
+        params.set('rru', 'addevent');
+        params.set('subject', event.title);
+        params.set('startdt', startDate);
+        params.set('enddt', endDate);
+        params.set('body', event.description || '');
+        params.set('location', event.location || '');
+
+        return (
+            'https://outlook.office.com/calendar/0/deeplink/compose?' +
+            params.toString()
+        );
+    }
+
+
     /* ---------------- EVENT DETAILS DIALOG ---------------- */
 
     function openEvent(event) {
@@ -548,25 +586,27 @@
         $('dialog-description').textContent =
             event.description || 'No additional details.';
 
+        // Generate a personal Outlook calendar link for this event.
         var outlookLink = $('outlook-link');
 
-        if (event.webLink) {
-            outlookLink.href = event.webLink;
+        if (outlookLink) {
+            outlookLink.href = buildOutlookUrl(event);
+            outlookLink.target = '_blank';
+            outlookLink.rel = 'noopener noreferrer';
             outlookLink.hidden = false;
-        } else {
-            outlookLink.hidden = true;
-            outlookLink.removeAttribute('href');
         }
 
         var dialog = $('event-dialog');
 
         if (dialog && typeof dialog.showModal === 'function') {
-            dialog.showModal();
+            if (!dialog.open) {
+                dialog.showModal();
+            }
         }
     }
 
 
-    /* ---------------- ADD TO PERSONAL CALENDAR ---------------- */
+    /* ---------------- ADD TO PERSONAL CALENDAR (.ICS) ---------------- */
 
     function icsStamp(date) {
         return date.toISOString()
@@ -663,7 +703,7 @@
         var dialog = $('event-dialog');
         var close = $('dialog-close');
 
-        if (close) {
+        if (close && dialog) {
             close.addEventListener('click', function () {
                 dialog.close();
             });
@@ -709,39 +749,49 @@
     /* ---------------- MONTH CONTROLS ---------------- */
 
     function setupControls() {
-        $('prev-month').addEventListener('click', function () {
-            month = new Date(
-                month.getFullYear(),
-                month.getMonth() - 1,
-                1
-            );
+        var previous = $('prev-month');
+        var next = $('next-month');
+        var todayButton = $('today-button');
 
-            render();
-        });
+        if (previous) {
+            previous.addEventListener('click', function () {
+                month = new Date(
+                    month.getFullYear(),
+                    month.getMonth() - 1,
+                    1
+                );
 
-        $('next-month').addEventListener('click', function () {
-            month = new Date(
-                month.getFullYear(),
-                month.getMonth() + 1,
-                1
-            );
+                render();
+            });
+        }
 
-            render();
-        });
+        if (next) {
+            next.addEventListener('click', function () {
+                month = new Date(
+                    month.getFullYear(),
+                    month.getMonth() + 1,
+                    1
+                );
 
-        $('today-button').addEventListener('click', function () {
-            var today = new Date();
+                render();
+            });
+        }
 
-            month = new Date(
-                today.getFullYear(),
-                today.getMonth(),
-                1
-            );
+        if (todayButton) {
+            todayButton.addEventListener('click', function () {
+                var today = new Date();
 
-            selected = dateKey(today);
+                month = new Date(
+                    today.getFullYear(),
+                    today.getMonth(),
+                    1
+                );
 
-            render();
-        });
+                selected = dateKey(today);
+
+                render();
+            });
+        }
     }
 
 
