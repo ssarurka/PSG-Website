@@ -8,7 +8,7 @@
     <title>Resources | Purdue Student Government</title>
     <meta name="description" content="Links to PSG documents and Purdue resources for students.">
 
-    <!-- Open Graph: how the link looks when shared -->
+    <!-- Open Graph -->
     <meta property="og:title" content="Resources | Purdue Student Government">
     <meta property="og:description" content="Links to PSG documents and Purdue resources for students.">
     <meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/6372275c-51dc-456b-8023-89463fa89a3a/PSG+Logo.png?format=500w">
@@ -24,96 +24,223 @@
     <!-- Site design -->
     <link rel="stylesheet" href="styles.css">
 
-    <!-- Applies the saved sidebar state before the page paints (prevents a flash) -->
-    <script>try{var s=localStorage.getItem('psg-sidebar-collapsed');if(s==='1'||(s===null&&window.innerWidth<1280)){document.documentElement.classList.add('sb-collapsed')}}catch(e){}</script>
+    <!-- Prevent sidebar flash -->
+    <script>
+        try {
+            var s = localStorage.getItem('psg-sidebar-collapsed');
+            if (s === '1' || (s === null && window.innerWidth < 1280)) {
+                document.documentElement.classList.add('sb-collapsed');
+            }
+        } catch(e) {}
+    </script>
 </head>
 
 <body>
 
-    <!-- Skip link: lets keyboard users jump past the menu to the main content -->
+    <!-- Skip link -->
     <a class="skip" href="#main">Skip to content</a>
 
+    <!-- Topbar -->
     <header class="topbar">
-        <a class="topbar-logo" href="index.html" aria-label="Purdue Student Government home"><img src="img/circle logo (2).png" alt="Purdue Student Government" width="44" height="44"></a>
-        <button class="menu-btn" id="burger" type="button" aria-expanded="false" aria-controls="sidebar">Menu</button>
+        <a class="topbar-logo" href="index.html" aria-label="Purdue Student Government home">
+            <img src="img/circle logo (2).png" alt="Purdue Student Government" width="44" height="44">
+        </a>
+        <button class="menu-btn" id="burger" type="button" aria-expanded="false" aria-controls="sidebar">
+            Menu
+        </button>
     </header>
+
     <div class="sb-scrim" id="sbScrim" aria-hidden="true"></div>
 
-    <!-- ================================================================
-    SIDEBAR NAVIGATION (Canva-style, expandable)
-    To add a link: copy an <li> below. Groups use <li class="sb-group">
-    with a <div class="sb-sub"><ul>...</ul></div> inside.
-    The same block is on every page. Set aria-current="page" on the link
-    for the page the visitor is on.
-    ================================================================ -->
+    <!-- ============================================================
+         SIDEBAR NAVIGATION
+         ============================================================ -->
+
     <aside class="sidebar" id="sidebar" aria-label="Site navigation">
+
         <div class="sb-head">
             <a class="sb-logo" href="index.html" aria-label="Purdue Student Government home">
                 <img class="wide" src="https://images.squarespace-cdn.com/content/v1/628e8fb3741fca1eabd8179e/6372275c-51dc-456b-8023-89463fa89a3a/PSG+Logo.png?format=500w" alt="">
                 <img class="mark" src="img/circle logo (2).png" alt="" width="44" height="44">
             </a>
-            <button class="sb-collapse" id="sbCollapse" type="button" aria-expanded="true" aria-label="Collapse menu"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg></button>
+
+            <button class="sb-collapse" id="sbCollapse" type="button" aria-expanded="true" aria-label="Collapse menu">
+                <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/>
+                </svg>
+            </button>
         </div>
 
         <div class="sb-scroll">
             <nav id="nav" aria-label="Main">
                 <ul class="sb-list">
 
-                    <li><a class="sb-link" href="index.html" title="Home"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="sb-label">Home</span></a></li>
+                    <!-- Home -->
+                    <li>
+                        <a class="sb-link" href="index.html" title="Home">
+                            <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+                            </svg>
+                            <span class="sb-label">Home</span>
+                        </a>
+                    </li>
 
+                    <!-- Our Organization -->
                     <li class="sb-group">
-                        <button class="sb-link sb-btn" type="button" title="Our Organization" aria-expanded="false" aria-controls="sub-org"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2.5 10 12 3.5 21.5 10z"/></svg><span class="sb-label">Our Organization</span><svg class="sb-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+
+                        <button class="sb-link sb-btn" type="button" title="Our Organization" aria-expanded="false" aria-controls="sub-org">
+                            <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2.5 10 12 3.5 21.5 10z"/>
+                            </svg>
+                            <span class="sb-label">Our Organization</span>
+                            <svg class="sb-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </button>
+
                         <div class="sb-sub" id="sub-org">
                             <ul>
                                 <li><a class="sb-link" href="executive.html"><span class="sb-label">Cabinet</span></a></li>
                                 <li><a class="sb-link" href="board.html"><span class="sb-label">Board of Directors</span></a></li>
+
                                 <li class="sb-group">
                                     <div class="sb-row">
-                                        <a class="sb-link" href="senate.html"><span class="sb-label">Senate</span></a>
-                                        <button class="sb-chev" type="button" aria-expanded="false" aria-controls="sub-senate" aria-label="Show Senate committees"><svg class="sb-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+                                        <a class="sb-link" href="senate.html">
+                                            <span class="sb-label">Senate</span>
+                                        </a>
+                                        <button class="sb-chev" type="button" aria-expanded="false" aria-controls="sub-senate" aria-label="Show Senate committees">
+                                            <svg class="sb-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                                <path d="m6 9 6 6 6-6"/>
+                                            </svg>
+                                        </button>
                                     </div>
+
                                     <div class="sb-sub" id="sub-senate">
                                         <ul>
                                             <li><a class="sb-link" href="adhoc.html"><span class="sb-label">Ad Hoc Committee</span></a></li>
-                                            <li><a class="sb-link" href="standing.html "><span class="sb-label">Standing Committee</span></a></li>
+                                            <li><a class="sb-link" href="standing.html"><span class="sb-label">Standing Committee</span></a></li>
                                         </ul>
                                     </div>
                                 </li>
+
                                 <li><a class="sb-link" href="court.html"><span class="sb-label">Supreme Court</span></a></li>
                             </ul>
                         </div>
                     </li>
-                    <a class="sb-link" href="calendar.html" title="Events Calendar">
-                    <svg class="sb-ico" viewBox="0 0 24 24"
-                        aria-hidden="true" focusable="false">
-                        <rect x="3" y="5" width="18" height="16" rx="2"/>
-                        <path d="M16 3v4M8 3v4M3 10h18"/>
-                        <path d="M8 14h2M14 14h2M8 18h2"/>
-                    </svg>
-                    <span class="sb-label">Events Calendar</span>
-                    </a>
+
+                    <!-- Events Calendar -->
+                    <li>
+                        <a class="sb-link" href="calendar.html" title="Events Calendar">
+                            <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                <path d="M16 3v4M8 3v4M3 10h18"/>
+                                <path d="M8 14h2M14 14h2M8 18h2"/>
+                            </svg>
+                            <span class="sb-label">Events Calendar</span>
+                        </a>
+                    </li>
+
+                    <!-- Resources -->
                     <li class="sb-group">
+
                         <div class="sb-row">
-                            <a class="sb-link" href="resources.html" title="Resources" aria-current="page"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7h8"/></svg><span class="sb-label">Resources</span></a>
-                            <button class="sb-chev" type="button" aria-expanded="false" aria-controls="sub-resources" aria-label="Show resources links"><svg class="sb-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+                            <a class="sb-link" href="resources.html" title="Resources" aria-current="page">
+                                <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7h8"/>
+                                </svg>
+                                <span class="sb-label">Resources</span>
+                            </a>
+
+                            <button class="sb-chev" type="button" aria-expanded="false" aria-controls="sub-resources" aria-label="Show resources links">
+                                <svg class="sb-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="m6 9 6 6 6-6"/>
+                                </svg>
+                            </button>
                         </div>
+
                         <div class="sb-sub" id="sub-resources">
                             <ul>
+
+                                <!-- PSG Resources -->
                                 <li class="sb-group">
+
                                     <div class="sb-row">
-                                        <a class="sb-link" href="resources.html#psg-resources"><span class="sb-label">PSG Resources</span></a>
-                                        <button class="sb-chev" type="button" aria-expanded="false" aria-controls="sub-psg" aria-label="Show PSG resource links"><svg class="sb-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+                                        <a class="sb-link" href="resources.html#psg-resources">
+                                            <span class="sb-label">PSG Resources</span>
+                                        </a>
+
+                                        <button class="sb-chev" type="button" aria-expanded="false" aria-controls="sub-psg" aria-label="Show PSG resource links">
+                                            <svg class="sb-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                                <path d="m6 9 6 6 6-6"/>
+                                            </svg>
+                                        </button>
                                     </div>
+
                                     <div class="sb-sub" id="sub-psg">
                                         <ul>
                                             <li><a class="sb-link" href="bills.html"><span class="sb-label">Bills</span></a></li>
                                             <li><a class="sb-link" href="https://purduesg.org/2026-2027-budget"><span class="sb-label">Budget</span></a></li>
-                                            <li><a class="sb-link" href="https://purduesg.org/governing-documents"><span class="sb-label">Governing Documents</span><svg class="sb-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
-                                            <li><a class="sb-link" href="https://purduesg.org/meetings"><span class="sb-label">Meeting Minutes</span><svg class="sb-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                                            <li>
+                                                <a class="sb-link" href="https://purduesg.org/governing-documents">
+                                                    <span class="sb-label">Governing Documents</span>
+                                                    <svg class="sb-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                                        <path d="M7 17 17 7M8 7h9v9"/>
+                                                    </svg>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="sb-link" href="https://purduesg.org/meetings">
+                                                    <span class="sb-label">Meeting Minutes</span>
+                                                    <svg class="sb-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                                        <path d="M7 17 17 7M8 7h9v9"/>
+                                                    </svg>
+                                                </a>
+                                            </li>
                                         </ul>
                                     </div>
                                 </li>
-                                <li><a class="sb-link" href="resources.html#purdue-resources"><span class="sb-label">Purdue Resources</span></a></li>
+
+                                <!-- Purdue Resources -->
+                                <li class="sb-group">
+
+                                    <div class="sb-row">
+                                        <a class="sb-link" href="resources.html#purdue-resources">
+                                            <span class="sb-label">Purdue Resources</span>
+                                        </a>
+
+                                        <button class="sb-chev" type="button" aria-expanded="false" aria-controls="sub-purdue" aria-label="Show Purdue resource links">
+                                            <svg class="sb-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                                <path d="m6 9 6 6 6-6"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+
+                                    <div class="sb-sub" id="sub-purdue">
+                                        <ul>
+                                            <li>
+                                                <a class="sb-link" href="physical_resources.html">
+                                                    <span class="sb-label">Physical Wellbeing</span>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="sb-link" href="mental_resources.html">
+                                                    <span class="sb-label">Mental Wellbeing</span>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="sb-link" href="academic_resources.html">
+                                                    <span class="sb-label">Academic Resources</span>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="sb-link" href="other_resources.html">
+                                                    <span class="sb-label">Other Resources</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </li>
+
                             </ul>
                         </div>
                     </li>
@@ -122,17 +249,25 @@
             </nav>
         </div>
 
-        <!-- opens the concern form -->
+        <!-- Share a concern -->
         <div class="sb-foot">
-            <a class="sb-link sb-cta" href="https://forms.office.com/Pages/ResponsePage.aspx?id=Ob0wQVN8nEGx5YdY1tY_IUtuJT9eGOtPvUuR2AKqNdZURTdQOU5TT1U5Q0UxVEdRQk5XRko2MVpOQSQlQCN0PWcu" title="Share a concern"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z"/></svg><span class="sb-label">Share a concern</span></a>
+            <a class="sb-link sb-cta" href="https://forms.office.com/Pages/ResponsePage.aspx?id=Ob0wQVN8nEGx5YdY1tY_IUtuJT9eGOtPvUuR2AKqNdZURTdQOU5TT1U5Q0UxVEdRQk5XRko2MVpOQSQlQCN0PWcu" title="Share a concern">
+                <svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z"/>
+                </svg>
+                <span class="sb-label">Share a concern</span>
+            </a>
         </div>
+
     </aside>
+
+    <!-- ============================================================
+         MAIN CONTENT
+         ============================================================ -->
 
     <main id="main">
 
-        <!-- ============================================================
-             PAGE HERO
-             ============================================================ -->
+        <!-- Page Hero -->
         <section class="page-hero" style="background: linear-gradient(rgba(14,13,11,.8), rgba(14,13,11,.88)), url(img/purdue_belltower.png) center/cover, #0e0d0b;">
             <div class="wrap">
                 <span class="kicker">Resources</span>
@@ -145,71 +280,153 @@
 
             <!-- ============================================================
                  FROM PSG
-                 id="psg-resources" is where the sidebar's "PSG Resources" link scrolls to
                  ============================================================ -->
+
             <div class="team-block" id="psg-resources">
                 <h2 class="reveal">From PSG</h2>
+
                 <div class="link-cards">
+
                     <a class="card" href="https://purduesg.org/general-resources">
                         <h3>General Resources</h3>
                         <p>Helpful links and info for students.</p>
                         <span class="go">Open &rarr;</span>
                     </a>
+
                     <a class="card" href="https://purduesg.org/join-psg">
                         <h3>Join PSG</h3>
                         <p>Get involved and make a difference.</p>
                         <span class="go">Open &rarr;</span>
                     </a>
+
                     <a class="card" href="https://purduesg.org/meetings">
                         <h3>Meetings</h3>
                         <p>Dates, agendas and minutes.</p>
                         <span class="go">Open &rarr;</span>
                     </a>
+
                     <a class="card" href="https://purduesg.org/2026-2027-budget">
                         <h3>2026&ndash;2027 Budget</h3>
                         <p>See where funds are going.</p>
                         <span class="go">Open &rarr;</span>
                     </a>
+
                     <a class="card" href="https://purduesg.org/legislation-and-voting">
                         <h3>Legislation &amp; Voting</h3>
                         <p>What&rsquo;s been proposed and how senators voted.</p>
                         <span class="go">Open &rarr;</span>
                     </a>
+
                     <a class="card" href="https://purduesg.org/governing-documents">
                         <h3>Governing Documents</h3>
                         <p>The rules PSG runs on.</p>
                         <span class="go">Open &rarr;</span>
                     </a>
+
                 </div>
             </div>
 
             <!-- ============================================================
                  AROUND PURDUE
-                 id="purdue-resources" is where the sidebar's "Purdue Resources" link scrolls to
                  ============================================================ -->
+
             <div class="team-block" id="purdue-resources">
                 <h2 class="reveal">Around Purdue</h2>
+
                 <div class="link-cards">
-                    <a class="card" href="https://www.purdue.edu">
-                        <h3>Purdue.edu</h3>
-                        <p>The university&rsquo;s main website.</p>
-                        <span class="go">Open &rarr;</span>
+
+                    <a class="card" href="physical-wellbeing.html">
+                        <h3>Physical Wellbeing</h3>
+                        <p>Find resources for healthcare, fitness, nutrition, and basic needs.</p>
+                        <span class="go">Explore resources &rarr;</span>
                     </a>
-                    <!-- Add more Purdue resource links here (copy a card above) -->
+
+                    <a class="card" href="mental-health.html">
+                        <h3>Mental Wellbeing</h3>
+                        <p>Access counseling, mental health services, peer support, and wellness programs.</p>
+                        <span class="go">Explore resources &rarr;</span>
+                    </a>
+
+                    <a class="card" href="academic-resources.html">
+                        <h3>Academic Resources</h3>
+                        <p>Find academic guidance, student resources, and career development opportunities.</p>
+                        <span class="go">Explore resources &rarr;</span>
+                    </a>
+
+                    <a class="card" href="other-resources.html">
+                        <h3>Other Resources</h3>
+                        <p>Explore legal services, Title IX support, and campus safety resources.</p>
+                        <span class="go">Explore resources &rarr;</span>
+                    </a>
+
                 </div>
             </div>
 
         </div>
 
         <div style="height:100px"></div>
+
     </main>
 
-    <!-- Footer -->
-<!-- Check the links that are connected to old website -->
-</main><footer><div class="wrap"><div class="foot">
-<div><img src="img/purdue_logo.png" alt="Purdue Student Government"></div>
-<div><h4>Explore</h4><ul><li><a href="executive.html">Executive</a></li><li><a href="board.html">Board of Directors</a></li><li><a href="senate.html">Senate</a></li><li><a href="court.html">Supreme Court</a></li><li><a href="resources.html">Resources</a></li></ul></div>
-<div><h4>Find us</h4><p><strong>Krach Leadership Center<br>Room 270</strong></p><p style="margin-top:10px"><a href="https://purduesg.org/contact-us">Email us</a><br><a href="tel:+17654947194">765.494.7194</a></p></div>
-<div><h4>Follow us</h4><div class="social"><a href="https://www.instagram.com/purduestudentgovernment" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.3 6a1.1 1.1 0 1 1-1.1 1.1A1.1 1.1 0 0 1 17.3 6z"/></svg></a><a href="https://www.linkedin.com/company/purduestudentgovernment" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.84-2 3.8-2 4.06 0 4.8 2.6 4.8 6.1V21h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V21h-4z"/></svg></a></div></div>
-</div><div class="copy"><span>&copy; Purdue Student Government</span><span>Boiler Up!</span></div></div></footer>
-<script src="script.js"></script></body></html>
+    <!-- ============================================================
+         FOOTER
+         ============================================================ -->
+
+    <footer>
+        <div class="wrap">
+            <div class="foot">
+
+                <div>
+                    <img src="img/purdue_logo.png" alt="Purdue Student Government">
+                </div>
+
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="executive.html">Executive</a></li>
+                        <li><a href="board.html">Board of Directors</a></li>
+                        <li><a href="senate.html">Senate</a></li>
+                        <li><a href="court.html">Supreme Court</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Find us</h4>
+                    <p><strong>Krach Leadership Center<br>Room 270</strong></p>
+                    <p style="margin-top:10px">
+                        <a href="https://purduesg.org/contact-us">Email us</a><br>
+                        <a href="tel:+17654947194">765.494.7194</a>
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Follow us</h4>
+                    <div class="social">
+                        <a href="https://www.instagram.com/purduestudentgovernment" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.3 6a1.1 1.1 0 1 1-1.1 1.1A1.1 1.1 0 0 1 17.3 6z"/>
+                            </svg>
+                        </a>
+
+                        <a href="https://www.linkedin.com/company/purduestudentgovernment" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.84-2 3.8-2 4.06 0 4.8 2.6 4.8 6.1V21h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V21h-4z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="copy">
+                <span>&copy; Purdue Student Government</span>
+                <span>Boiler Up!</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
