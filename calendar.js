@@ -109,33 +109,35 @@
     /* ---------------- EVENT NORMALIZATION ---------------- */
 
     function getCategory(event) {
-        if (event.category) {
-            var existing = String(event.category).toLowerCase();
+    var category = String(event.category || '').trim().toLowerCase();
 
-            if (existing.includes('senate')) return 'Senate';
-            if (existing.includes('bod') || existing.includes('board')) return 'BOD';
-            if (existing.includes('committee')) return 'Committees';
-            if (existing.includes('general')) return 'General';
-        }
-
-        var text = (
-            (event.title || event.subject || '') + ' ' +
-            (event.categories || []).join(' ')
-        ).toLowerCase();
-
-        if (text.includes('senate')) return 'Senate';
-
-        if (
-            text.includes('board of directors') ||
-            text.includes('bod')
-        ) {
-            return 'BOD';
-        }
-
-        if (text.includes('committee')) return 'Committees';
-
-        return 'General';
+    if (category.includes('senate')) return 'Senate';
+    if (category.includes('bod') || category.includes('board')) return 'BOD';
+    if (category.includes('supreme court')) return 'Supreme Court';
+    if (category.includes('office hours') || category === 'general') {
+        return 'Office Hours';
     }
+    if (category.includes('committee')) return 'Supreme Court';
+
+    var text = (
+        (event.title || event.subject || '') + ' ' +
+        (event.categories || []).join(' ')
+    ).toLowerCase();
+
+    if (text.includes('senate')) return 'Senate';
+
+    if (
+        text.includes('board of directors') ||
+        text.includes('bod')
+    ) {
+        return 'BOD';
+    }
+
+    if (text.includes('supreme court')) return 'Supreme Court';
+    if (text.includes('office hours')) return 'Office Hours';
+
+    return 'Office Hours';
+}
 
     function normalizeEvent(event) {
         var title = event.title || event.subject || '';
