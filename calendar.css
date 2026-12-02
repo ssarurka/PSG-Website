@@ -11,30 +11,131 @@
    ========================================================================== */
 
 .calendar-hero {
-    max-width: 850px;
-    margin: 0 auto 34px;
-    text-align: center;
+    position: relative;
+    width: 100%;
+    min-height: 425px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 70px 10%;
+
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(12, 10, 8, 0.82),
+            rgba(12, 10, 8, 0.48)
+        ),
+        url("../img/hero-campus.jpg") center 45% / cover no-repeat;
+
+    color: #fff;
+    text-align: left;
 }
 
-.eyebrow {
-    margin: 0 0 8px;
-    color: var(--old);
-    font-size: 11px;
+.calendar-hero-content {
+    width: 100%;
+    max-width: 950px;
+    margin: 0;
+    text-align: left;
+}
+
+.calendar-hero-eyebrow {
+    color: #dfcba2;
+    font-family: Georgia, serif;
+    font-size: 15px;
     font-weight: 700;
-    letter-spacing: .16em;
+    letter-spacing: 2px;
     text-transform: uppercase;
+
+    margin: 0 0 24px 0;
 }
 
 .calendar-hero h1 {
+    display: block;
+    color: #fff;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(65px, 7vw, 100px);
+    font-weight: 700;
+
+    line-height: 0.95;
+    letter-spacing: -3px;
+
     margin: 0;
-    font: 600 clamp(2.5rem, 5vw, 4rem)/1.05 var(--display);
+    padding: 0;
+    text-align: left;
 }
 
-.calendar-hero > p:last-child {
-    max-width: 680px;
-    margin: 14px auto;
-    color: #625d53;
-    line-height: 1.7;
+.calendar-hero h1 em {
+    display: block;
+    color: #dfcba2;
+
+    font-style: italic;
+    font-weight: 700;
+
+    margin-top: 5px;
+}
+
+.calendar-hero-description {
+    color: rgba(255,255,255,0.88);
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.65;
+    max-width: 650px;
+
+    margin-top: 25px !important;
+    padding: 0;
+    text-align: left;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .calendar-hero {
+        min-height: 350px;
+        padding: 55px 7%;
+    }
+
+    .calendar-hero h1 {
+        font-size: clamp(54px, 11vw, 72px);
+        letter-spacing: -2px;
+    }
+
+    .calendar-hero-eyebrow {
+        font-size: 12px;
+    }
+
+    .calendar-hero-description {
+        font-size: 15px;
+        max-width: 100%;
+    }
+}
+
+.calendar-hero {
+    min-height: 465px;
+    padding-top: 350px;
+    padding-bottom: 80px;
+}
+
+.calendar-hero-eyebrow {
+    margin-bottom: 50px;
+    letter-spacing: 2.5px;
+}
+
+.calendar-hero h1 {
+    line-height: 1.08;
+}
+
+.calendar-hero h1 em {
+    margin-top: 14px;
+}
+
+.calendar-hero-description {
+    margin-top: 50px;
+    line-height: 1.65;
 }
 
 /* ==========================================================================
