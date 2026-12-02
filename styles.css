@@ -417,13 +417,17 @@ html.sb-collapsed .sb-collapse .sb-ico {
 
 /* ---- collapsed icon rail (desktop) ---- */
 /* Gradient sidebar (desktop only) */
+/* ---- desktop: gradient sidebar + collapsed icon rail ---- */
 @media (min-width: 981px) {
-<<<<<<< Updated upstream
   /* Expanded: solid black on the left, fading to see-through on the right */
   .sidebar {
     background: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, .35) 100%);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+  }
+
+  html:not(.sb-collapsed) .sidebar {
+    box-shadow: 0 0 60px rgba(0, 0, 0, .35);
   }
 
   /* Collapsed rail: completely black */
@@ -433,34 +437,38 @@ html.sb-collapsed .sb-collapse .sb-ico {
     -webkit-backdrop-filter: none;
   }
 
-  html:not(.sb-collapsed) .sidebar {
-    box-shadow: 0 0 60px rgba(0, 0, 0, .35);
+  html.sb-collapsed .sb-logo .wide { display: none; }
+  html.sb-collapsed .sb-logo .mark { display: block; }
+
+  /* Labels stay readable by screen readers but are hidden visually */
+  html.sb-collapsed .sb-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  html.sb-collapsed .sb-caret,
+  html.sb-collapsed .sb-chev,
+  html.sb-collapsed .sb-sub,
+  html.sb-collapsed .sb-ext {
+    display: none;
+  }
+
+  html.sb-collapsed .sb-link {
+    justify-content: center;
+    padding: 10px 0;
+  }
+
+  html.sb-collapsed .sb-scroll,
+  html.sb-collapsed .sb-foot {
+    padding-left: 10px;
+    padding-right: 10px;
   }
 }
 
-  html:not(.sb-collapsed) .sidebar {
-    box-shadow: 0 0 60px rgba(0, 0, 0, .35);
-=======
-  .sidebar {
-    background: linear-gradient(to right, rgba(14, 13, 11, .35), rgba(14, 13, 11, .95));
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
->>>>>>> Stashed changes
-  }
-
-  html:not(.sb-collapsed) .sidebar {
-    box-shadow: 0 0 60px rgba(0, 0, 0, .35);
-  }
-<<<<<<< Updated upstream
-
-=======
-  html.sb-collapsed .sidebar {
-    background: #000 !important;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    }
-}
->>>>>>> Stashed changes
 
 /* ---- mid-size screens: keep room for the rail only; expanded sidebar floats ---- */
 @media (min-width: 981px) and (max-width: 1279px) {
