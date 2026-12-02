@@ -625,3 +625,55 @@ body > footer {
         width: 100%;
     }
 }
+
+/* ---- PHONES ONLY: fit the calendar on a small screen ---- */
+@media (max-width: 760px) {
+  .calendar-hero,
+  .calendar-shell {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
+  }
+
+  .calendar-hero { padding: 60px 16px 40px; }
+  .calendar-hero-content { max-width: 100%; margin: 0; }
+  .calendar-shell { padding: 24px 12px 40px; }
+
+  /* Month title and Today / arrows wrap instead of pushing sideways */
+  .calendar-toolbar { flex-wrap: wrap; gap: 12px; }
+
+  /* Filter buttons scroll sideways in one row */
+  .filter-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .filter-chip { flex: none; }
+
+  /* Agenda goes under the month instead of beside it */
+  .calendar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .month-panel,
+  .agenda-panel { min-width: 0; width: 100%; }
+
+  /* 7 day columns that always fit the screen */
+  .weekday-row,
+  .calendar-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .weekday-row span { font-size: 11px; text-align: center; }
+
+  .calendar-grid > * {
+    min-width: 0;
+    min-height: 52px;
+    padding: 4px;
+    font-size: 12px;
+    overflow: hidden;
+  }
+}
