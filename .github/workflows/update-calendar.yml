@@ -1,0 +1,91 @@
+
+# Keeps the website calendar in sync with the PSG Excel event calendar.
+
+name: Update calendar data
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-calendar
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install openpyxl
+        run: pip install openpyxl==3.1.5
+
+      - name: Download the calendar workbook from SharePoint
+        env:
+          CALENDAR_XLSX_URL: ${{ secrets.CALENDAR_XLSX_URL }}
+        run: |
+          if [ -z "$CALENDAR_XLSX_URL" ]; then
+            echo "::error::Add the CALENDAR_XLSX_URL repository secret first."
+            exit 1
+          fi
+
+          case "$CALENDAR_XLSX_URL" in
+            *\?*) URL="$CALENDAR_XLSX_URL&download=1" ;;
+            *)    URL="$CALENDAR_XLSX_URL?download=1" ;;
+          esac
+
+          curl --fail --silent --show-error --location \
+            -o "$RUNNER_TEMP/calendar.xlsx" "$URL"
+
+          if [ "$(head -c 2 "$RUNNER_TEMP/calendar.xlsx")" != "PK" ]; then
+            echo "::error::SharePoint did not return an Excel file. Check that the link allows Anyone with the link to view."
+            exit 1
+          fi
+
+      - name: Convert workbook to calendar JSON
+        run: |
+          python tools/calendar_to_json.py \
+            "$RUNNER_TEMP/calendar.xlsx" \
+            data/calendar.json.new
+
+      - name: Commit if anything changed
+        id: commit
+        run: |
+          strip() {
+            grep -v '"generatedAt"' "$1" 2>/dev/null || true
+          }
+
+          if [ -f data/calendar.json ] && \
+             [ "$(strip data/calendar.json)" = "$(strip data/calendar.json.new)" ]; then
+            echo "No calendar changes."
+            rm data/calendar.json.new
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          mv data/calendar.json.new data/calendar.json
+
+          git config user.name "PSG calendar bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/calendar.json
+          git commit -m "Update calendar data from events workbook"
+          git push
+
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent

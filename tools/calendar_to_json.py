@@ -1,162 +1,264 @@
+
 #!/usr/bin/env python3
 """
-Turns the calendar export that Power Automate saves in SharePoint
-(PSG-calendar-feed.json, raw Microsoft Graph "calendarView" output for the
-PSG group calendar) into data/calendar.json, which calendar.html reads.
+Converts the PSG Excel event calendar into data/calendar.json.
 
-    python tools/calendar_to_json.py PSG-calendar-feed.json data/calendar.json
+Expected Excel table: EventsTable
 
-What reaches the website: title, start/end, all-day flag, location, a short
-description, categories, and whether the event was cancelled.
+Expected columns:
+    Name | Start | End | AllDay | Category | Location | Description
 
-What never does: organizer and attendee names/emails, the full event body,
-online-meeting join links (Teams/Zoom), and any event marked Private or
-Confidential in Outlook.
+Usage:
+    python tools/calendar_to_json.py input.xlsx data/calendar.json
+
+All-day event convention:
+    Enter the last day the event occurs in the Excel End column.
+    The converter changes it to the exclusive end date expected by
+    the website calendar.
+
+Timed events are interpreted in America/Indiana/Indianapolis.
 """
+
 import json
-import re
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-LOCAL_TZ = "America/Indiana/Indianapolis"
-LOCAL = ZoneInfo(LOCAL_TZ)
-
-# Lines in a description that are meeting-join boilerplate or contain join
-# details. They're dropped so nobody can join internal calls from the website.
-JOIN_LINE = re.compile(
-    r"(teams\.microsoft\.com|teams\.live\.com|zoom\.us|webex\.com|meet\.google\.com|"
-    r"join (the )?(meeting|on your|with)|meeting id|passcode|password|dial[- ]in|"
-    r"microsoft teams|click here to join|need help\?|^_{5,})",
-    re.IGNORECASE,
-)
-# Links to online meetings are removed; other links (RSVP forms etc.) stay.
-MEETING_URL = re.compile(
-    r"<?https?://[^\s>]*(teams\.microsoft\.com|teams\.live\.com|zoom\.us|webex\.com|meet\.google\.com)[^\s>]*>?",
-    re.IGNORECASE,
-)
+import openpyxl
 
 
-def text(v):
-    return " ".join(str(v or "").split())
+LOCAL_TZ = ZoneInfo("America/Indiana/Indianapolis")
+TABLE_NAME = "EventsTable"
 
 
-def describe(preview):
-    """Plain-text bodyPreview -> short, safe description."""
-    if not preview:
+def clean_text(value):
+    if value is None:
         return ""
-    # Teams invitations start with a line of underscores; cut there.
-    preview = re.split(r"_{5,}", str(preview))[0]
-    keep = []
-    for line in re.split(r"[\r\n]+", preview):
-        line = line.strip()
-        if not line or JOIN_LINE.search(line):
-            continue
-        keep.append(MEETING_URL.sub("", line).strip())
-    out = " ".join(l for l in keep if l)
-    return out[:280].rstrip() + ("…" if len(out) > 280 else "")
+    return str(value).strip()
 
 
-def parse_graph_time(t):
-    """Graph gives {"dateTime": "2026-12-05T23:00:00.0000000", "timeZone": "UTC"}."""
-    raw = (t or {}).get("dateTime", "")
-    if not raw:
-        return None
-    base = raw.split(".")[0]                     # drop the 7-digit fractions
-    dt = datetime.strptime(base, "%Y-%m-%dT%H:%M:%S")
-    tzname = (t or {}).get("timeZone") or "UTC"
-    try:
-        tz = timezone.utc if tzname.upper() == "UTC" else ZoneInfo(tzname)
-    except Exception:
-        tz = timezone.utc                       # Windows zone names etc.: Graph defaults to UTC anyway
-    return dt.replace(tzinfo=tz)
+def parse_bool(value):
+    """Read Excel TRUE/FALSE values, including text versions."""
+    if isinstance(value, bool):
+        return value
+
+    if isinstance(value, (int, float)):
+        return bool(value)
+
+    value = str(value or "").strip().lower()
+
+    if value in ("true", "yes", "1"):
+        return True
+
+    if value in ("false", "no", "0", ""):
+        return False
+
+    raise ValueError(f"Invalid AllDay value: {value!r}")
 
 
-def location_name(loc):
-    name = text((loc or {}).get("displayName"))
-    if not name:
-        return ""
-    if re.search(r"teams meeting|zoom|webex|online", name, re.IGNORECASE):
-        return "Online"
-    return name
+def parse_date(value):
+    """Return a date from an Excel date cell or ISO date string."""
+    if isinstance(value, datetime):
+        return value.date()
+
+    if isinstance(value, date):
+        return value
+
+    if isinstance(value, str):
+        value = value.strip()
+        if not value:
+            return None
+
+        try:
+            return date.fromisoformat(value[:10])
+        except ValueError:
+            pass
+
+    return None
 
 
-def convert(ev):
-    if (ev.get("sensitivity") or "normal").lower() in ("private", "confidential"):
-        return None
-    title = text(ev.get("subject"))
-    cancelled = bool(ev.get("isCancelled")) or bool(re.match(r"cancel+ed:", title, re.IGNORECASE))
-    title = re.sub(r"^cancel+ed:\s*", "", title, flags=re.IGNORECASE)
-    if not title:
-        return None
-    all_day = bool(ev.get("isAllDay"))
-    start, end = parse_graph_time(ev.get("start")), parse_graph_time(ev.get("end"))
-    if not start:
-        return None
+def parse_datetime(value):
+    """Return an Indiana-localized datetime."""
+    if isinstance(value, datetime):
+        result = value
 
-    if all_day:
-        # All-day events are "floating" dates: use the date as written.
-        # end is exclusive (a one-day event on Dec 5 ends Dec 6).
-        s, e = start.date().isoformat(), (end.date().isoformat() if end else None)
+    elif isinstance(value, date):
+        result = datetime.combine(value, time.min)
+
+    elif isinstance(value, str):
+        value = value.strip()
+        if not value:
+            return None
+
+        try:
+            result = datetime.fromisoformat(
+                value.replace("Z", "+00:00")
+            )
+        except ValueError:
+            return None
+
     else:
-        s = start.astimezone(LOCAL).isoformat(timespec="minutes")
-        e = end.astimezone(LOCAL).isoformat(timespec="minutes") if end else None
+        return None
 
-    online = bool(ev.get("isOnlineMeeting"))
-    loc = location_name(ev.get("location"))
-    if online and not loc:
-        loc = "Online"
+    if result.tzinfo is None:
+        result = result.replace(tzinfo=LOCAL_TZ)
+    else:
+        result = result.astimezone(LOCAL_TZ)
 
-    return {
-        "id": text(ev.get("iCalUId") or ev.get("id"))[-24:],
-        "title": title,
-        "start": s,
-        "end": e,
-        "allDay": all_day,
-        "location": loc,
-        "description": describe(ev.get("bodyPreview")),
-        "categories": [text(c) for c in (ev.get("categories") or []) if text(c)],
-        "cancelled": cancelled,
-    }
+    return result
 
 
-def main(src, dest):
-    with open(src, encoding="utf-8-sig") as f:
-        raw = f.read().strip()
-    data = json.loads(raw)
-    if isinstance(data, str):                    # file saved as a JSON string of JSON
-        data = json.loads(data)
-    if isinstance(data, dict) and "body" in data and "value" not in data:
-        data = data["body"]                      # whole HTTP response saved instead of its body
-    items = data.get("value") if isinstance(data, dict) else data
-    if not isinstance(items, list):
-        sys.exit("Couldn't find the list of events ('value') in the feed file.")
-    if isinstance(data, dict) and data.get("@odata.nextLink"):
-        print("::warning::The feed has more events than one page. Raise $top in the Power Automate URL.")
+def find_events_table(workbook):
+    """Find EventsTable on any worksheet."""
+    for worksheet in workbook.worksheets:
+        if TABLE_NAME in worksheet.tables:
+            return worksheet, worksheet.tables[TABLE_NAME]
 
-    events, seen = [], set()
-    for ev in items:
-        out = convert(ev)
-        if not out:
+    raise ValueError(
+        f"Could not find an Excel table named {TABLE_NAME!r}."
+    )
+
+
+def read_events(workbook):
+    worksheet, table = find_events_table(workbook)
+
+    # Read only the cells inside the named Excel table.
+    table_rows = worksheet[table.ref]
+
+    if not table_rows:
+        raise ValueError("The EventsTable table is empty.")
+
+    headers = [
+        clean_text(cell.value).lower()
+        for cell in table_rows[0]
+    ]
+
+    required = [
+        "name",
+        "start",
+        "end",
+        "allday",
+        "category",
+        "location",
+        "description",
+    ]
+
+    missing = [name for name in required if name not in headers]
+
+    if missing:
+        raise ValueError(
+            "EventsTable is missing these columns: "
+            + ", ".join(missing)
+        )
+
+    column = {name: headers.index(name) for name in required}
+
+    events = []
+
+    for row_number, row in enumerate(table_rows[1:], start=2):
+        values = [cell.value for cell in row]
+
+        def get(name):
+            index = column[name]
+            return values[index] if index < len(values) else None
+
+        name = clean_text(get("name"))
+
+        # Ignore completely blank rows.
+        if not name and all(value is None for value in values):
             continue
-        key = (out["title"], out["start"])       # recurring-series duplicates, double-booked copies
-        if key in seen:
-            continue
-        seen.add(key)
-        events.append(out)
-    events.sort(key=lambda e: e["start"])
 
-    result = {
-        "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "timeZone": LOCAL_TZ,
+        # Ignore rows without an event name or dates.
+        if not name:
+            print(f"Skipping row {row_number}: missing Name.")
+            continue
+
+        try:
+            all_day = parse_bool(get("allday"))
+
+            if all_day:
+                start_date = parse_date(get("start"))
+                end_date = parse_date(get("end"))
+
+                if not start_date:
+                    print(f"Skipping row {row_number}: invalid Start date.")
+                    continue
+
+                if not end_date:
+                    end_date = start_date
+
+                if end_date < start_date:
+                    print(f"Skipping row {row_number}: End is before Start.")
+                    continue
+
+                # Website calendar expects an exclusive end date.
+                exclusive_end = end_date + timedelta(days=1)
+
+                start_value = start_date.isoformat()
+                end_value = exclusive_end.isoformat()
+
+            else:
+                start_dt = parse_datetime(get("start"))
+                end_dt = parse_datetime(get("end"))
+
+                if not start_dt or not end_dt:
+                    print(f"Skipping row {row_number}: invalid Start or End time.")
+                    continue
+
+                if end_dt <= start_dt:
+                    print(f"Skipping row {row_number}: End must be after Start.")
+                    continue
+
+                start_value = start_dt.isoformat()
+                end_value = end_dt.isoformat()
+
+            category = clean_text(get("category")) or "General"
+
+            event = {
+                "title": name,
+                "start": start_value,
+                "end": end_value,
+                "allDay": all_day,
+                "category": category,
+                "location": clean_text(get("location")),
+                "description": clean_text(get("description")),
+            }
+
+            events.append(event)
+
+        except (ValueError, TypeError) as error:
+            print(f"Skipping row {row_number}: {error}")
+
+    events.sort(key=lambda event: (event["start"], event["title"].lower()))
+
+    return events
+
+
+def main(source, destination):
+    workbook = openpyxl.load_workbook(
+        source,
+        data_only=True,
+        read_only=False,
+    )
+
+    events = read_events(workbook)
+
+    data = {
+        "generatedAt": datetime.now(timezone.utc).strftime(
+            "%Y-%m-%dT%H:%M:%SZ"
+        ),
+        "timeZone": "America/Indiana/Indianapolis",
         "events": events,
     }
-    with open(dest, "w", encoding="utf-8") as f:
-        json.dump(result, f, indent=1, ensure_ascii=False)
-    print(f"Wrote {dest}: {len(events)} events")
+
+    with open(destination, "w", encoding="utf-8") as output:
+        json.dump(data, output, indent=2, ensure_ascii=False)
+
+    print(f"Wrote {destination}: {len(events)} events.")
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit(__doc__)
+
     main(sys.argv[1], sys.argv[2])
