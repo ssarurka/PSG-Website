@@ -3185,3 +3185,20 @@ footer {
   .bod-director img { width: 104px; height: 130px; }
   .bod-director h4 { font-size: 19px; }
 }
+
+/* Small Grant: "How to apply" steps (budget.html) */
+.bud-steps {
+  max-width: 62ch;
+  padding-left: 22px;
+  color: #3d3a33;
+}
+
+.bud-steps li {
+  padding-left: 6px;
+  margin-bottom: 10px;
+}
+
+.bud-steps li::marker {
+  font-weight: 700;
+  color: var(--old);
+}
