@@ -5,8 +5,212 @@
       "name": "Cabinet Appointment: Treasurer, Katie Essex",
       "type": "Bill",
       "date": "2026-07-08",
-      "pdf": "bill_pdfs/BILL 26-03 Cabinet Appointment Treasurer Katie Essex.pdf",
-      "description": "An example description of legislation."
+      "pdf": "bill_pdfs/BILL 26-03 Cabinet Appointment Treasurer Katie Essex.pdf"
+    },
+    {
+      "name": "Cabinet Appointment: Chief Justice, Noah Borcherding",
+      "type": "Bill",
+      "date": "2026-07-08",
+      "pdf": "bill_pdfs/BILL 26-0 Cabinet Appointment Chief Justice, Noah Borcherding.pdf"
+    },
+    {
+      "name": "Cabinet Appointment: Secretary, Launa Shaw",
+      "type": "Bill",
+      "date": "2026-07-08",
+      "pdf": "bill_pdfs/BILL 26-01 Cabinet Appointment Secretary Launa Shaw.pdf"
+    },
+    {
+      "name": "Cabinet Appointment: Chief of Staff, Nathaniel Johnson",
+      "type": "Bill",
+      "date": "2026-07-08",
+      "pdf": "bill_pdfs/BILL 26-02 Cabinet Appointment Chief of Staff Nathaniel Johnson”.pdf"
+    },
+    {
+      "name": "Cabinet Appointment: Senior Policy Advisor, Hunter Foland",
+      "type": "Bill",
+      "date": "2026-07-08",
+      "pdf": "bill_pdfs/BILL 26-04 Cabinet Appointment Senior Policy Advisor, Hunter Foland.pdf"
+    },
+    {
+      "name": "Cabinet Appointment: Brand Strategist, Abbey Maple",
+      "type": "Bill",
+      "date": "2026-07-08",
+      "pdf": "bill_pdfs/BILL 26-05 Cabinet Appointment Brand Strategist, Abbey Maple.pdf"
+    },
+    {
+      "name": "Cabinet Appointment: Co-Chief Technology Officer, Deona Julary",
+      "type": "Bill",
+      "date": "2026-07-08",
+      "pdf": "bill_pdfs/BILL 26-06 Cabinet Appointment Co-Chief Technology Officer Deona Julary.pdf"
+    },
+    {
+      "name": "Cabinet Appointment: Co-Chief Technology Officer, Shreeya Sarurkar",
+      "type": "Bill",
+      "date": "2026-07-08",
+      "pdf": "bill_pdfs/BILL 26-07 Cabinet Appointment Co- Chief Technology Officer, Shreeya Sarurkar.pdf"
+    },
+    {
+      "name": "Cabinet Appointment: Deputy Chief of Staff, Ajay Narendra Chidambaram Amirthaprakash",
+      "type": "Bill",
+      "date": "2026-07-08",
+      "pdf": "bill_pdfs/BILL 26-08 Cabinet Appointment Deputy Chief of Staff, Ajay Narendra Chidambaram Amirthaprakash.pdf"
+    },
+    {
+      "name": "Cabinet Appointment: Press Secretary, Samantha Bristle",
+      "type": "Bill",
+      "date": "2026-07-08",
+      "pdf": "bill_pdfs/BILL 26-09 Cabinet Appointment Press Secretary, Samantha Bristle.pdf"
+    },
+    {
+      "name": "Cabinet Appointment: Deputy Chief of Staff Indianapolis, Oren Sutphin",
+      "type": "Bill",
+      "date": "2026-07-29",
+      "pdf": "bill_pdfs/BILL 26-10 Cabinet Appointment Deputy Chief of Staff Indianapolis, Oren Sutphin.pdf"
+    },
+    {
+      "name": "Budget for 2026-2027 Academic Year",
+      "type": "Bill",
+      "date": "2026-07-29",
+      "pdf": "bill_pdfs/Bill 26-11 Budget for 2026-2027 Academic Year.pdf"
+    },
+    {
+      "name": "Internal Appointment: Executive Directors of Governmental Relations, Logan Collins & Annie Juhl",
+      "type": "Bill",
+      "date": "",
+      "pdf": "bill_pdfs/Bill 26-12 Governmental Relations Appointments Logan Collins & Annie Juhl.pdf"
+    },
+    {
+      "name": "Internal Appointment: Executive Directors of Student Wellness, Elisabeth Mauermann & True Mahrenholz",
+      "type": "Bill",
+      "date": "",
+      "pdf": "bill_pdfs/Bill 26-13 Student Wellness Appointment Elisabeth Mauermann & True Mahrenholz.pdf"
+    },
+    {
+      "name": "Internal Appointment: Executive Directors of Sustainability, Aahan Bajpai & Anvi Bhatnagar",
+      "type": "Bill",
+      "date": "",
+      "pdf": "bill_pdfs/Bill 26-14 Sustainability Appointment Aahan Bajpai & Anvi Bhatnagar.pdf"
+    },
+    {
+      "name": "Internal Appointment: Executive Director of DEI, Harshini Sanjay",
+      "type": "Bill",
+      "date": "2026-08-26",
+      "pdf": "bill_pdfs/Bill 26-15 DEI Appointment Harshini Sanjay.pdf"
+    },
+    {
+      "name": "Internal Appointment: Executive Director of Communications, Cade Hughes",
+      "type": "Bill",
+      "date": "2026-08-26",
+      "pdf": "bill_pdfs/Bill 26-16 Communications Appointment Cade Hughes.pdf"
+    },
+    {
+      "name": "Cabinet Appointment: Parliamentarian, Steven Bates",
+      "type": "Bill",
+      "date": "2026-09-09",
+      "pdf": "bill_pdfs/BILL 26-18 Cabinet Appointment Parliamentarian, Steven Bates.pdf"
+    },
+    {
+      "name": "Establishing the Technology Ad-Hoc Committee",
+      "type": "Bill",
+      "date": "2026-09-09",
+      "pdf": "bill_pdfs/Bill 26-22 Establishing the Technology Ad-Hoc Committee.pdf"
+    },
+    {
+      "name": "Establishing the Transportation and Parking Ad-Hoc Committee",
+      "type": "Bill",
+      "date": "2026-09-09",
+      "pdf": "bill_pdfs/BILL 26-23 Establishing the Transportation Ad-Hoc Committee.pdf"
+    },
+    {
+      "name": "Internal Appointment: Executive Directors of Engagement, Riley Walker & Sahil Baligar",
+      "type": "Bill",
+      "date": "2026-09-23",
+      "pdf": "bill_pdfs/Bill 26-25 Engagement Appointment Riley Walker.pdf"
+    },
+    {
+      "name": "Internal Appointment: Associate Justice, Abby Dixon",
+      "type": "Bill",
+      "date": "2026-09-09",
+      "pdf": "bill_pdfs/Bill 26-19 Associate Justice Appointment Abby Dixon.pdf"
+    },
+    {
+      "name": "Internal Appointment: Vice Chief Justice, Rosalie Huff",
+      "type": "Bill",
+      "date": "2026-09-09",
+      "pdf": "bill_pdfs/BILL 26-20 Vice Chief Justice Appointment Rosalie Huff.pdf"
+    },
+    {
+      "name": "Amendment to the Constitution of the Student Fee Advisory Board",
+      "type": "Bill",
+      "date": "2026-09-09",
+      "pdf": "bill_pdfs/Bill 26-21 Amendment to the Constitution of the Student Fee Advisory Board.pdf"
+    },
+    {
+      "name": "Establishing the Sustainability Ad-Hoc Committee",
+      "type": "Bill",
+      "date": "",
+      "pdf": "bill_pdfs/Bill 26-24 Establishing the Sustainability Ad-Hoc Committee.pdf"
+    },
+    {
+      "name": "Internal Appointment: Executive Director of DEI, Natalie Toledo",
+      "type": "Bill",
+      "date": "2026-09-23",
+      "pdf": "bill_pdfs/Bill 26-26 DEI Appointment - Natalie Toledo.pdf"
+    },
+    {
+      "name": "Internal Appointment: Executive Director of Governmental Relations (Indianapolis), Nebras Alam",
+      "type": "Bill",
+      "date": "2026-09-23",
+      "pdf": "bill_pdfs/BILL 26-27 Indy Governmental Relations Appointment Nebras Alam.pdf"
+    },
+    {
+      "name": "Internal Appointment: Executive Director of Communications (Indianapolis), Olivia Forster",
+      "type": "Bill",
+      "date": "2026-09-23",
+      "pdf": "bill_pdfs/BILL 26-28 Indy Communications Appointment Olivia Forster.pdf"
+    },
+    {
+      "name": "Internal Appointment: Executive Director of Student Life (Indianapolis), Edwin Lee",
+      "type": "Bill",
+      "date": "2026-09-23",
+      "pdf": "bill_pdfs/BILL 26-29 Indy Student Life Appointment Edwin Lee.pdf"
+    },
+    {
+      "name": "Implementation of Updated Small Grants Guidelines",
+      "type": "Bill",
+      "date": "2026-09-23",
+      "pdf": "bill_pdfs/BILL 26-30 Small Grants Guidelines Amendment.pdf"
+    },
+    {
+      "name": "Establishing the Accessibility Ad Hoc Committee",
+      "type": "Bill",
+      "date": "",
+      "pdf": "bill_pdfs/BILL 26-31 Establishing the Accessible Purdue Ad-Hoc Committee.pdf"
+    },
+    {
+      "name": "Suicide Prevention and Awareness Act",
+      "type": "Bill",
+      "date": "",
+      "pdf": "bill_pdfs/BILL 26-32 Suicide Prevention and Awareness Act.pdf"
+    },
+    {
+      "name": "Purdue Student Government Standing Rules Amendment",
+      "type": "Bill",
+      "date": "",
+      "pdf": "bill_pdfs/BILL 26-33 Senate Standing Rules Amendment.pdf"
+    },
+    {
+      "name": "Establishing the Continued Unfinished Block P Illumination in Purple for CARE's Annual Honor Walk",
+      "type": "Resolution",
+      "date": "2026-10-07",
+      "pdf": "bill_pdfs/Resolution 26-01 CARE Honor Walk Unfinished Block P Illumination.pdf"
+    },
+    {
+      "name": "Cabinet Appointment: Treasurer, Katie Essex",
+      "type": "Bill",
+      "date": "2026-07-08",
+      "pdf": "bill_pdfs/BILL 26-03 Cabinet Appointment Treasurer Katie Essex.pdf"
     }
+
   ]
 }

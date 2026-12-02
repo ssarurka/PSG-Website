@@ -2529,3 +2529,33 @@ footer {
     margin-top: 50px;
     line-height: 1.65;
 }
+
+
+
+/* ==========================================================================
+   LEGISLATION SEARCH: matches found inside the PDF (bills.html + bills.js)
+   ========================================================================== */
+.bill-card-snippet {
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #4a463d;
+  background: #faf6ee;
+  border-left: 3px solid #98743c;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.bill-card-snippet-label {
+  font-weight: 700;
+  color: #765b2c;
+}
+
+/* The searched words, wherever they appear on a card */
+.bill-card mark {
+  padding: 0 2px;
+  color: inherit;
+  background: #f3dfa9;
+  border-radius: 3px;
+}
