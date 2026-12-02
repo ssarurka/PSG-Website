@@ -142,32 +142,11 @@ function displayBills() {
 // Display the selected PDF
 function selectBill(bill) {
     selectedBill = bill;
-
     displayBills();
 
     pdfTitle.textContent = bill.name;
 
-    // Only allow normal web URLs for the PDF
-    let pdfURL;
-
-    try {
-        pdfURL = new URL(bill.pdf);
-
-        if (!["https:", "http:"].includes(pdfURL.protocol)) {
-            throw new Error("Invalid PDF URL");
-        }
-    } catch {
-        pdfViewer.replaceChildren();
-
-        const message = document.createElement("p");
-        message.className = "pdf-error";
-        message.textContent =
-            "A valid PDF link has not been added for this legislation.";
-
-        pdfViewer.appendChild(message);
-        pdfOpenLink.hidden = true;
-        return;
-    }
+    const pdfURL = new URL(bill.pdf, document.baseURI);
 
     pdfViewer.replaceChildren();
 
@@ -175,7 +154,6 @@ function selectBill(bill) {
     iframe.src = pdfURL.href;
     iframe.title = `PDF document: ${bill.name}`;
     iframe.className = "bill-pdf";
-    iframe.loading = "lazy";
 
     pdfViewer.appendChild(iframe);
 

@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-12-01T18:00:00Z",
+  "bills": [
+    {
+      "name": "Cabinet Appointment: Treasurer, Katie Essex",
+      "type": "Bill",
+      "date": "2026-07-08",
+      "pdf": "bill_pdfs/BILL 26-03 Cabinet Appointment Treasurer Katie Essex.pdf",
+      "description": "An example description of legislation."
+    }
+  ]
+}

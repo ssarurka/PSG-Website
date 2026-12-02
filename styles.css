@@ -2401,3 +2401,131 @@ footer {
         height: 550px;
     }
 }
+
+.bills-hero {
+    position: relative;
+    width: 100%;
+    min-height: 425px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 70px 10%;
+
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(12, 10, 8, 0.82),
+            rgba(12, 10, 8, 0.48)
+        ),
+        url("../img/hero-campus.jpg") center 45% / cover no-repeat;
+
+    color: #fff;
+    text-align: left;
+}
+
+.bills-hero-content {
+    width: 100%;
+    max-width: 950px;
+    margin: 0;
+    text-align: left;
+}
+
+.bills-hero-eyebrow {
+    color: #dfcba2;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    margin: 0 0 24px 0;
+}
+
+.bills-hero h1 {
+    display: block;
+    color: #fff;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(65px, 7vw, 100px);
+    font-weight: 700;
+
+    line-height: 0.95;
+    letter-spacing: -3px;
+
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+.bills-hero h1 em {
+    display: block;
+    color: #dfcba2;
+
+    font-style: italic;
+    font-weight: 700;
+
+    margin-top: 5px;
+}
+
+.bills-hero-description {
+    color: rgba(255,255,255,0.88);
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.65;
+    max-width: 650px;
+
+    margin-top: 25px !important;
+    padding: 0;
+    text-align: left;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .bills-hero {
+        min-height: 350px;
+        padding: 55px 7%;
+    }
+
+    .bills-hero h1 {
+        font-size: clamp(54px, 11vw, 72px);
+        letter-spacing: -2px;
+    }
+
+    .bills-hero-eyebrow {
+        font-size: 12px;
+    }
+
+    .bills-hero-description {
+        font-size: 15px;
+        max-width: 100%;
+    }
+}
+
+.bills-hero {
+    min-height: 465px;
+    padding-top: 250px;
+    padding-bottom: 80px;
+}
+
+.bills-hero-eyebrow {
+    margin-bottom: 50px;
+    letter-spacing: 2.5px;
+}
+
+.bills-hero h1 {
+    line-height: 1.08;
+}
+
+.bills-hero h1 em {
+    margin-top: 14px;
+}
+
+.bills-hero-description {
+    margin-top: 50px;
+    line-height: 1.65;
+}
